@@ -1246,3 +1246,20 @@ html[dir="rtl"] .contact-methods { direction:ltr; justify-content:flex-end; }
 html[data-theme="dark"] .availability { border-color: #23593a; background: #12301f; color: #8fe0ae; }
 html[data-theme="dark"] .copy-email.is-copied { border-color: #23593a; background: #12301f; color: #8fe0ae; }
 @media(max-width:600px) { .copy-email { align-self:flex-start; } }
+
+/* Support my work */
+.support-section { display: grid; grid-template-columns: .9fr 1.1fr; gap: 8vw; align-items: center; padding-top: 68px; padding-bottom: 72px; border-top: 1px solid var(--line); }
+.support-section h2 { margin: 0; font-size: clamp(36px, 4.6vw, 52px); line-height: 1.05; letter-spacing: -.07em; }
+.support-note { margin: 0 0 18px; color: var(--muted); font-size: 13px; line-height: 1.8; max-width: 560px; }
+.support-links { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.support-link { position: relative; display: grid; gap: 8px; min-height: 92px; align-content: center; padding: 18px 46px 18px 18px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); color: var(--ink); box-shadow: var(--shadow); transition: border-color .2s ease, transform .2s ease, background-color .2s ease; }
+.support-link b { font-size: 15px; letter-spacing: -.02em; }
+.support-link-label { color: var(--muted); font: 600 10px var(--mono); letter-spacing: .12em; }
+.support-link-arrow { position: absolute; inset-inline-end: 18px; top: 50%; transform: translateY(-50%); color: var(--accent); font-weight: 800; }
+.support-link:hover { border-color: var(--accent); transform: translateY(-2px); }
+.support-link:hover b { color: var(--accent); }
+html[data-theme="dark"] .support-link:hover b, html[data-theme="dark"] .support-link-arrow { color: #9db1ee; }
+html[dir="rtl"] .support-link { padding: 18px 18px 18px 46px; }
+@media(max-width:850px) { .support-section { grid-template-columns: 1fr; gap: 25px; } }
+@media(max-width:600px) { .support-section h2 { font-size: 39px; } .support-links { grid-template-columns: 1fr; } .support-link { min-height: 78px; } }
+@media(prefers-reduced-motion:reduce) { .support-link:hover { transform: none; } }
