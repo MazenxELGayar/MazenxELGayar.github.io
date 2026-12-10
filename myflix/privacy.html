@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<link rel="icon" href="icon.png">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MyFlix Plus & MyFlix Remote — Privacy Policy</title>
+<style>
+  :root { color-scheme: light dark; --fg: #1b1b1f; --muted: #5d5d66; --bg: #ffffff; --accent: #e50914; }
+  @media (prefers-color-scheme: dark) { :root { --fg: #ececf1; --muted: #a2a2ad; --bg: #0c0c0f; } }
+  body { margin: 0; background: var(--bg); color: var(--fg); font: 16px/1.6 -apple-system, "Segoe UI", Roboto, "Noto Sans", Arial, sans-serif; }
+  main { max-width: 720px; margin: 0 auto; padding: 40px 16px 64px; }
+  h1 { font-size: 28px; margin: 0 0 4px; } h1 span { color: var(--accent); }
+  h2 { font-size: 19px; margin: 32px 0 8px; }
+  p, li { color: var(--fg); } .muted { color: var(--muted); }
+  ul { padding-left: 20px; }
+</style>
+</head>
+<body>
+<main>
+<p class="muted"><a href="./">← MyFlix</a></p>
+<h1>MyFlix <span>Plus</span> &amp; MyFlix Remote</h1>
+<p class="muted">Privacy Policy · Last updated 10 December 2026</p>
+<p>This policy covers the apps MyFlix Plus and MyFlix Remote ("the apps") on Android, iOS, Windows, macOS and Linux, published by MazenX ("we"). In short: your videos and your viewing history stay on your own devices. There are no ads, no analytics and no tracking. You don't need an account; you sign in with Google only if you choose to support MyFlix. Our only server is a small helper that lets your devices find each other and keeps a record of support, and it never sees your videos or your library.</p>
+
+<h2>What stays on your device</h2>
+<ul>
+  <li>The folders and video files you add, and the library built from them.</li>
+  <li>Playback progress, "continue watching", favorites, watched episodes and new-episode counts.</li>
+  <li>Your choices per show (audio and subtitle language, subtitle size and timing, speed, where a show's intro ends) and settings such as language, theme and window size.</li>
+  <li>Backups you export: saved only to the file and place you choose.</li>
+  <li>Crash and error logs: saved only on the device. They are never sent automatically; they leave the device only if you choose "Share logs" and pick where to send them.</li>
+</ul>
+
+<h2>What the apps send, and to whom</h2>
+<p>Only the following, and only for the feature you are using:</p>
+<ul>
+  <li><strong>Cover art (MyFlix Plus).</strong> To show a poster, the app searches Microsoft Bing Images with the folder's name (for example "Breaking Bad"). Only that name is sent, over HTTPS. Bing's handling of searches is covered by the <a href="https://privacy.microsoft.com/privacystatement">Microsoft Privacy Statement</a>. The pictures found are saved on your device.</li>
+  <li><strong>Online subtitles (MyFlix Plus, optional).</strong> If you choose to sign in to OpenSubtitles and search for subtitles, the app sends your OpenSubtitles username and password to OpenSubtitles to sign in, then the show or movie name, season and episode numbers, the languages you want and a fingerprint (hash) of the video file to find matching subtitles. The app keeps your OpenSubtitles username, password and session token in the device’s secure storage so it can renew your session. Signing out removes them. OpenSubtitles' handling of this is covered by its own privacy policy on <a href="https://www.opensubtitles.com">opensubtitles.com</a>.</li>
+  <li><strong>Show and movie details (optional).</strong> When you add a TMDB key in MyFlix Plus, Plus sends the key, show or movie titles or IDs, and language preferences to TMDB to look up details. The key is kept in the device’s secure storage. Both apps may request artwork from TMDB’s image servers. Remove the key in Plus settings to turn off TMDB lookups. See <a href="https://www.themoviedb.org/privacy-policy">TMDB’s privacy policy</a>.</li>
+  <li><strong>Network videos (MyFlix Plus).</strong> If you add a video from a link, the app connects to the address you entered to play it. That server sees the request as it would from any player.</li>
+  <li><strong>Fonts.</strong> The first time they run, the apps download a font (Bebas Neue) from Google Fonts: a plain download with no personal data. See the <a href="https://developers.google.com/fonts/faq/privacy">Google Fonts privacy FAQ</a>.</li>
+  <li><strong>App stores.</strong> The app stores you download the apps from (such as Google Play and the Microsoft Store) may collect information under their own policies when you download or update the apps.</li>
+  <li><strong>Our helper server</strong> (<code>myflix.mazenx.workers.dev</code>, run on Cloudflare): only for connecting from another network and for supporting MyFlix, both described below. Cloudflare handles these requests under the <a href="https://www.cloudflare.com/privacypolicy/">Cloudflare Privacy Policy</a>.</li>
+</ul>
+<p>Nothing else is sent to the internet.</p>
+
+<h2>Supporting MyFlix (optional)</h2>
+<p>You can tip or join Front Row, a monthly membership, to unlock badges and colors. Nothing else in the apps depends on it.</p>
+<ul>
+  <li><strong>Payment.</strong> Tips and memberships are paid through Google Play or the Microsoft Store. We never see your card or payment details; the store handles them under its own policy.</li>
+  <li><strong>Signing in with Google.</strong> Before supporting, you sign in with Google so your badges follow you to every device. The app receives your email address and a sign-in token from Google. The token is sent to our server; your email is kept only on your device, to show who is signed in. See the <a href="https://policies.google.com/privacy">Google Privacy Policy</a>.</li>
+  <li><strong>What our server keeps.</strong> It checks the token with Google, then keeps your support under a code made from your email with a secret key (a one-way keyed hash). It does not store your email, your name or anything else about you. Under that code it keeps: the order numbers and store purchase codes of your tips and memberships, which product, the amount in US dollars, dates, whether a purchase was refunded, when a membership ends, the year you started using MyFlix, and badges the developer gave you.</li>
+  <li><strong>Checking with the store.</strong> Our server confirms each purchase with Google Play (the purchase carries the same code, not your email) and checks once a day for refunds, so refunded purchases stop counting.</li>
+  <li><strong>On your device.</strong> Your email, a sign-in pass from our server (in the device's secure storage) and your last support status, so badges show offline. None of these are included in library backups. Signing out removes them.</li>
+  <li><strong>Between your devices.</strong> While connected, MyFlix Plus and MyFlix Remote share your badges and colors with each other (not your email), only for as long as they stay connected.</li>
+  <li><strong>Deleting it.</strong> Sign out to remove it from your device. To delete your support record from our server, email us from the account you signed in with.</li>
+</ul>
+
+<h2>Between your own devices</h2>
+<p>These features talk directly between your devices, usually on your Wi-Fi.</p>
+<ul>
+  <li><strong>MyFlix Remote ↔ MyFlix Plus.</strong> Commands, your library list and progress, posters, what's playing, and — if you use them — the video or its sound for "Watch here", "Listen here", mirroring and watching together. The remote also shares its device name and model so MyFlix Plus can list it. The touchpad and keyboard move the computer's mouse and type the text you send into whatever is focused on the computer.</li>
+  <li><strong>Pairing.</strong> A random 6-digit code shown by MyFlix Plus, valid for 10 minutes, or a QR code. The connection details are kept in the phone's secure storage. Any app on your network can see that a MyFlix Plus computer is there, but it cannot connect without the code or QR code.</li>
+  <li><strong>Connecting from another network (optional).</strong> When your phone and computer aren't on the same network, they meet through our helper server: each app connects to it and they exchange connection details. Those details are encrypted with a key only your devices hold (from the QR code or the part of a link after "#"), so the server can't read them, and it keeps nothing once you disconnect. Video, your library and commands never pass through it; after meeting, the devices connect to each other directly. Like any server, it sees your device's internet address while connected.</li>
+  <li><strong>Sending shows to another MyFlix Plus.</strong> The files of the shows you choose (videos, subtitles, covers), their progress, favorites and watched episodes are copied to the other device. Nothing is copied unless the person on the receiving device accepts and chooses a folder.</li>
+</ul>
+
+<h2>Permissions</h2>
+<ul>
+  <li><strong>Videos / storage</strong> — to list and play the videos in the folders you add.</li>
+  <li><strong>All files access</strong> (Android, MyFlix Plus, optional) — only to save shows received from another MyFlix Plus in the folder you choose. If you don't allow it, received shows are saved to Download/MyFlix instead.</li>
+  <li><strong>Local network / internet</strong> — for the remote connection, sending shows, cover art, show details and online subtitles.</li>
+  <li><strong>Camera</strong> (MyFlix Remote) — only to scan the pairing QR code; images are not saved or sent.</li>
+  <li><strong>Notifications, foreground service, wake lock, battery optimization</strong> — to keep playback, the remote and show transfers working when the screen is off, and to show their progress.</li>
+  <li><strong>Screen lock</strong> (Android, MyFlix Plus, optional) — when you turn it on, the sleep timer can lock the screen after playback pauses. It is used for nothing else and can be turned off in the system's device admin settings.</li>
+  <li><strong>Accessibility / input control</strong> (macOS and other computers, MyFlix Plus) — only so the remote's touchpad and keyboard can move the mouse and type.</li>
+</ul>
+
+<h2>Children</h2>
+<p>The apps are not directed at children and do not knowingly collect personal information from anyone.</p>
+
+<h2>Your data and deleting it</h2>
+<p>Clear the app’s local data to remove its library and preferences. Sign out of supporting to remove your email and pass from the device; email us to delete your support record from our server. In MyFlix Plus, sign out of OpenSubtitles to clear its saved credentials and session, and remove the TMDB key in Settings to clear it from secure storage. Manage your OpenSubtitles account on their website.</p>
+
+<h2>Security</h2>
+<p>Connections to Bing, TMDB, OpenSubtitles, Google Fonts and our helper server use HTTPS. The local connection between your devices stays on your network and needs the pairing code or QR code; use the apps on networks you trust (for example your home Wi-Fi, not public Wi-Fi).</p>
+
+<h2>Changes</h2>
+<p>If this policy changes, the new version will be published at this address with a new date.</p>
+
+<h2>Contact</h2>
+<p>Questions about privacy: <a href="mailto:mazenxxelgayar@gmail.com">mazenxxelgayar@gmail.com</a></p>
+<p class="muted"><a href="./">MyFlix</a> · <a href="privacy.html">Privacy Policy</a> · <a href="terms.html">Terms of Use</a></p>
+</main>
+</body>
+</html>
