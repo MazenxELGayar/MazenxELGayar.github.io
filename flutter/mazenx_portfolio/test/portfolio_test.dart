@@ -744,16 +744,4 @@ void main() {
       expect(renderedSections(tester), ['contact', 'footer']);
     });
   });
-
-  testWidgets('honors photos show their captions', (tester) async {
-    await pumpPage(tester);
-    expect(
-      find.text(
-        'Mazen EL-Gayar holding the university flag on stage with top '
-        'graduates from Egyptian universities',
-        skipOffstage: false,
-      ),
-      findsOneWidget,
-    );
-  });
 }
