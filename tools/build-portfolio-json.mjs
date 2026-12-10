@@ -419,7 +419,7 @@ vm.runInNewContext(readFileSync(join(root, 'translations.js'), 'utf8'), sandbox)
 const translations = sandbox.window.PORTFOLIO_TRANSLATIONS;
 
 // Keys the content uses, plus the few the apps add around it.
-const used = new Set(['copied_email', 'see_more', 'dialog_close', 'my_contribution', 'cv_download']);
+const used = new Set(['copied_email', 'see_more', 'dialog_close', 'my_contribution', 'cv_download', 'support_see_work']);
 const collect = (node) => {
   if (Array.isArray(node)) return node.forEach(collect);
   if (node && typeof node === 'object') {

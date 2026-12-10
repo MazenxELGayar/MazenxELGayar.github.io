@@ -13,6 +13,8 @@ class _Scope extends InheritedWidget {
     required this.open,
     required this.wide,
     required this.anchor,
+    this.height = 0,
+    this.headerHeight = 0,
     this.titleOverrides = const {},
     required super.child,
   });
@@ -34,6 +36,10 @@ class _Scope extends InheritedWidget {
   /// The key a section or project registers so `#name` links reach it.
   final GlobalKey Function(String name) anchor;
 
+  /// The page's height, and the header's part of it (0 without a header).
+  final double height;
+  final double headerHeight;
+
   static _Scope of(BuildContext context) =>
       context.dependOnInheritedWidgetOfExactType<_Scope>()!;
 
@@ -47,6 +53,8 @@ class _Scope extends InheritedWidget {
       language != old.language ||
       config != old.config ||
       wide != old.wide ||
+      height != old.height ||
+      headerHeight != old.headerHeight ||
       !mapEquals(titleOverrides, old.titleOverrides);
 }
 
@@ -84,16 +92,30 @@ TextSpan _spans(String s, TextStyle style, Color accent) {
 
 /// A title whose `<em>` part is in the accent colour.
 class _Accented extends StatelessWidget {
-  const _Accented(this.text, {required this.role});
+  const _Accented(
+    this.text, {
+    required this.role,
+    this.textAlign,
+    this.scale = 1,
+  });
 
   final PortfolioString? text;
   final PortfolioTextRole role;
+  final TextAlign? textAlign;
+
+  /// Times the role's font size.
+  final double scale;
 
   @override
   Widget build(BuildContext context) {
     final theme = context.pt;
+    var style = theme.style(role);
+    if (scale != 1 && style.fontSize != null) {
+      style = style.copyWith(fontSize: style.fontSize! * scale);
+    }
     return Text.rich(
-      _spans(context.scope.tr(text), theme.style(role), theme.accent),
+      _spans(context.scope.tr(text), style, theme.accent),
+      textAlign: textAlign,
     );
   }
 }
@@ -557,7 +579,11 @@ class _SectionTitle extends StatelessWidget {
     PortfolioHeading heading, {
     this.noteBeside = true,
     this.icon,
+    this.titleScale = 1,
   }) : _heading = heading;
+
+  /// Times the section title's size (the support band's is smaller).
+  final double titleScale;
 
   final String section;
   final PortfolioHeading _heading;
@@ -608,7 +634,11 @@ class _SectionTitle extends StatelessWidget {
               ],
             ),
           ),
-        _Accented(heading.title, role: PortfolioTextRole.sectionTitle),
+        _Accented(
+          heading.title,
+          role: PortfolioTextRole.sectionTitle,
+          scale: titleScale,
+        ),
       ],
     );
     final noteText = note == null
@@ -828,12 +858,20 @@ class _Header extends StatelessWidget {
     super.key,
     required this.barKey,
     required this.nav,
+    this.showLogo = true,
+    this.onBack,
     this.onLanguage,
     this.onDark,
   });
 
   final GlobalKey barKey;
   final List<PortfolioLink> nav;
+
+  /// The logo (and name), which scrolls to the top.
+  final bool showLogo;
+
+  /// Null: no back arrow.
+  final VoidCallback? onBack;
 
   /// Null: no language menu.
   final ValueChanged<String>? onLanguage;
@@ -867,35 +905,54 @@ class _Header extends StatelessWidget {
           final gap = SizedBox(width: context.s(8));
           return Row(
             children: [
-              _Pressable(
-                radius: BorderRadius.circular(context.s(10)),
-                onTap: () => scope.open('#top'),
-                child: Padding(
-                  padding: EdgeInsets.all(context.s(4)),
-                  child: Row(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      ClipRRect(
-                        borderRadius: BorderRadius.circular(context.s(9)),
-                        child: _Picture(
-                          data.brandLogo,
-                          width: context.s(38),
-                          height: context.s(38),
-                        ),
-                      ),
-                      if (showName) ...[
-                        SizedBox(width: context.s(10)),
-                        Text(
-                          context.tr(data.brandName),
-                          style: theme
-                              .style(PortfolioTextRole.link)
-                              .copyWith(fontWeight: FontWeight.w700),
-                        ),
-                      ],
-                    ],
+              if (onBack != null) ...[
+                _Pressable(
+                  radius: BorderRadius.circular(context.s(10)),
+                  onTap: onBack!,
+                  child: Padding(
+                    padding: EdgeInsets.all(context.s(8)),
+                    child: Icon(
+                      Icons.arrow_back_rounded,
+                      size: context.s(24),
+                      color: theme.text,
+                      semanticLabel: MaterialLocalizations.of(
+                        context,
+                      ).backButtonTooltip,
+                    ),
                   ),
                 ),
-              ),
+                SizedBox(width: context.s(6)),
+              ],
+              if (showLogo)
+                _Pressable(
+                  radius: BorderRadius.circular(context.s(10)),
+                  onTap: () => scope.open('#top'),
+                  child: Padding(
+                    padding: EdgeInsets.all(context.s(4)),
+                    child: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        ClipRRect(
+                          borderRadius: BorderRadius.circular(context.s(9)),
+                          child: _Picture(
+                            data.brandLogo,
+                            width: context.s(38),
+                            height: context.s(38),
+                          ),
+                        ),
+                        if (showName) ...[
+                          SizedBox(width: context.s(10)),
+                          Text(
+                            context.tr(data.brandName),
+                            style: theme
+                                .style(PortfolioTextRole.link)
+                                .copyWith(fontWeight: FontWeight.w700),
+                          ),
+                        ],
+                      ],
+                    ),
+                  ),
+                ),
               Expanded(
                 child: full
                     ? Align(

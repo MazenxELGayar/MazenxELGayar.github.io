@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased
+
+- The header can start with a back arrow (`onBack`), hide while scrolling down
+  (`hideHeaderOnScroll`), and drop its logo (`showLogo`) or section links (`showMenu`).
+- `supportStyle: PortfolioSupportStyle.fullScreen`: support as the whole first screen, with a
+  "See my work" button and a bouncing arrow that scroll on to the portfolio.
+
 ## 0.1.0 - 2026-12-10
 
 - First version: the portfolio as a Flutter screen, with every section of

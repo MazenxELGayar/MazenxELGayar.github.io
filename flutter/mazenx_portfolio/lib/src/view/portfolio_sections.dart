@@ -1370,44 +1370,302 @@ class _Support extends StatelessWidget {
     final scope = context.scope;
     final data = scope.data;
     final theme = scope.theme;
-    final body = Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        Text(
-          context.tr(data.supportHeading.note),
-          style: theme.style(PortfolioTextRole.body),
-        ),
-        SizedBox(height: context.s(16)),
-        if (mode == PortfolioSupport.links)
-          _Grid(
-            maxItemWidth: context.s(300),
+    // A slim band, like the site: it usually sits above the portfolio, so
+    // the work still shows on the first screen.
+    final title = _SectionTitle(
+      'support',
+      PortfolioHeading(
+        eyebrow: data.supportHeading.eyebrow,
+        title: data.supportHeading.title,
+      ),
+      noteBeside: false,
+      titleScale: 0.72,
+    );
+    final note = Text(
+      context.tr(data.supportHeading.note),
+      style: theme.style(PortfolioTextRole.body),
+    );
+    final Widget tips = mode == PortfolioSupport.links
+        ? Row(
+            mainAxisSize: MainAxisSize.min,
             children: [
-              for (final l in data.supportLinks) _SupportLink(link: l),
+              for (final (k, l) in data.supportLinks.indexed) ...[
+                if (k > 0) SizedBox(width: context.s(12)),
+                SizedBox(
+                  width: context.s(210),
+                  child: _SupportLink(link: l, compact: true),
+                ),
+              ],
             ],
           )
-        else
-          scope.config.supportBuilder!(context),
-      ],
+        : ConstrainedBox(
+            constraints: BoxConstraints(maxWidth: context.s(360)),
+            child: scope.config.supportBuilder!(context),
+          );
+    final band = LayoutBuilder(
+      builder: (context, box) {
+        // One row when there's room for it; stacked otherwise.
+        if (box.maxWidth >= context.s(1000)) {
+          return Row(
+            children: [
+              // The title only as wide as its words, so the gaps on both
+              // sides of the note match.
+              ConstrainedBox(
+                constraints: BoxConstraints(maxWidth: context.s(280)),
+                child: IntrinsicWidth(child: title),
+              ),
+              SizedBox(width: context.s(40)),
+              Expanded(child: note),
+              SizedBox(width: context.s(40)),
+              tips,
+            ],
+          );
+        }
+        return Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            title,
+            SizedBox(height: context.s(10)),
+            note,
+            SizedBox(height: context.s(14)),
+            if (mode == PortfolioSupport.links)
+              Wrap(
+                spacing: context.s(12),
+                runSpacing: context.s(12),
+                children: [
+                  for (final l in data.supportLinks)
+                    SizedBox(
+                      width: context.s(230),
+                      child: _SupportLink(link: l, compact: true),
+                    ),
+                ],
+              )
+            else
+              tips,
+          ],
+        );
+      },
     );
-    return _Contained(
-      child: _SideBySide(
-        start: _SectionTitle(
-          'support',
-          PortfolioHeading(
-            eyebrow: data.supportHeading.eyebrow,
-            title: data.supportHeading.title,
+    return DecoratedBox(
+      decoration: BoxDecoration(
+        border: Border(
+          bottom: BorderSide(color: theme.divider, width: theme.borderWidth),
+        ),
+      ),
+      // The window's whole width (no content column), so the note spreads
+      // out instead of wrapping.
+      child: Padding(
+        padding: EdgeInsets.symmetric(
+          horizontal: context.s(scope.wide ? 32 : 18),
+          vertical: context.s(18),
+        ),
+        child: band,
+      ),
+    );
+  }
+}
+
+/// [PortfolioSupportStyle.fullScreen]: the whole first screen, centred, with
+/// a "See my work" button and a bouncing arrow that scroll to [next].
+class _SupportScreen extends StatelessWidget {
+  const _SupportScreen({required this.mode, required this.next});
+
+  final PortfolioSupport mode;
+
+  /// The anchor of the section after this one.
+  final String next;
+
+  @override
+  Widget build(BuildContext context) {
+    final scope = context.scope;
+    final data = scope.data;
+    final theme = scope.theme;
+    final gutter = context.s(scope.wide ? 32 : 18);
+    final buttonArea = context.s(132);
+    final screen = scope.height - scope.headerHeight;
+    final icon = theme.icon('section.support');
+    const seeKey = 'support_see_work';
+    final see = scope.tr(const PortfolioString.key(seeKey));
+    void goOn() => scope.open('#$next');
+    final content = ConstrainedBox(
+      constraints: BoxConstraints(maxWidth: context.s(720)),
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          if (data.photo != null) ...[
+            Container(
+              width: context.s(132),
+              height: context.s(132),
+              padding: EdgeInsets.all(context.s(4)),
+              decoration: BoxDecoration(
+                shape: BoxShape.circle,
+                border: Border.all(color: theme.accent, width: context.s(2.5)),
+                boxShadow: [
+                  BoxShadow(
+                    color: theme.accent.withValues(
+                      alpha: theme.isDark ? 0.35 : 0.18,
+                    ),
+                    blurRadius: context.s(28),
+                  ),
+                ],
+              ),
+              child: ClipOval(child: _Picture(data.photo)),
+            ),
+            SizedBox(height: context.s(22)),
+          ],
+          Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              if (icon != null) ...[
+                Icon(icon, size: context.s(15), color: theme.accent),
+                SizedBox(width: context.s(7)),
+              ],
+              Flexible(
+                child: Text(
+                  context.tr(data.supportHeading.eyebrow),
+                  textAlign: TextAlign.center,
+                  style: theme.style(PortfolioTextRole.eyebrow),
+                ),
+              ),
+            ],
+          ),
+          SizedBox(height: context.s(12)),
+          _Accented(
+            data.supportHeading.title,
+            role: PortfolioTextRole.heroName,
+            textAlign: TextAlign.center,
+          ),
+          SizedBox(height: context.s(18)),
+          Text(
+            context.tr(data.supportHeading.note),
+            textAlign: TextAlign.center,
+            style: theme.style(PortfolioTextRole.body),
+          ),
+          SizedBox(height: context.s(28)),
+          if (mode == PortfolioSupport.links)
+            Wrap(
+              alignment: WrapAlignment.center,
+              spacing: context.s(14),
+              runSpacing: context.s(14),
+              children: [
+                for (final l in data.supportLinks)
+                  ConstrainedBox(
+                    constraints: BoxConstraints(maxWidth: context.s(320)),
+                    child: _SupportLink(link: l),
+                  ),
+              ],
+            )
+          else
+            scope.config.supportBuilder!(context),
+        ],
+      ),
+    );
+    return Padding(
+      padding: EdgeInsets.symmetric(horizontal: gutter),
+      child: Column(
+        children: [
+          ConstrainedBox(
+            constraints: BoxConstraints(
+              minHeight: (screen - buttonArea).clamp(0, double.infinity),
+            ),
+            child: Center(
+              child: Padding(
+                padding: EdgeInsets.only(top: context.s(32)),
+                child: content,
+              ),
+            ),
+          ),
+          SizedBox(
+            height: buttonArea,
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                _Btn(
+                  label: see == seeKey ? 'See my work' : see,
+                  kind: PortfolioButtonKind.outlined,
+                  onPressed: goOn,
+                ),
+                SizedBox(height: context.s(6)),
+                _BouncingArrow(onTap: goOn),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+/// A down arrow that bobs (still when the theme doesn't animate).
+class _BouncingArrow extends StatefulWidget {
+  const _BouncingArrow({required this.onTap});
+
+  final VoidCallback onTap;
+
+  @override
+  State<_BouncingArrow> createState() => _BouncingArrowState();
+}
+
+class _BouncingArrowState extends State<_BouncingArrow>
+    with SingleTickerProviderStateMixin {
+  late final _bob = AnimationController(
+    vsync: this,
+    duration: const Duration(milliseconds: 1100),
+  );
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    final animate =
+        context.pt.animate && !MediaQuery.disableAnimationsOf(context);
+    if (animate && !_bob.isAnimating) {
+      _bob.repeat(reverse: true);
+    } else if (!animate) {
+      _bob.stop();
+    }
+  }
+
+  @override
+  void dispose() {
+    _bob.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = context.pt;
+    return _Pressable(
+      radius: BorderRadius.circular(context.s(24)),
+      onTap: widget.onTap,
+      child: AnimatedBuilder(
+        animation: _bob,
+        builder: (context, child) => Transform.translate(
+          offset: Offset(
+            0,
+            Curves.easeInOut.transform(_bob.value) * context.s(8),
+          ),
+          child: child,
+        ),
+        child: Padding(
+          padding: EdgeInsets.all(context.s(6)),
+          child: Icon(
+            Icons.keyboard_double_arrow_down_rounded,
+            size: context.s(30),
+            color: theme.accent,
           ),
         ),
-        end: body,
       ),
     );
   }
 }
 
 class _SupportLink extends StatelessWidget {
-  const _SupportLink({required this.link});
+  const _SupportLink({required this.link, this.compact = false});
 
   final PortfolioLink link;
+
+  /// Less padding, for the slim band.
+  final bool compact;
 
   @override
   Widget build(BuildContext context) {
@@ -1419,7 +1677,12 @@ class _SupportLink extends StatelessWidget {
       border: Border.all(color: theme.cardBorder, width: theme.borderWidth),
       onTap: () => context.scope.open(link.url),
       child: Padding(
-        padding: theme.cardPadding,
+        padding: compact
+            ? EdgeInsets.symmetric(
+                horizontal: context.s(16),
+                vertical: context.s(12),
+              )
+            : theme.cardPadding,
         child: Row(
           children: [
             if (icon != null) ...[

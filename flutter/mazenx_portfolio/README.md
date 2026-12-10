@@ -67,6 +67,10 @@ A pinned header like the site's: logo and name, the section links, a language me
 - Passing only `theme` (no `darkTheme`) uses that one look and hides the switch.
 - `onLanguageChanged` / `onDarkChanged` tell the app when someone uses the controls.
 - `showHeader: false` hides the whole header.
+- `onBack: () => Navigator.pop(context)` puts a back arrow at the start of the header (an app's own page, no app bar needed).
+- `supportStyle: PortfolioSupportStyle.fullScreen` makes the support section the whole first screen (made for phone apps), centred, with the photo, with a "See my work" button and a bouncing arrow that scroll on to the next section. Put support first with `.moveBefore(PortfolioSectionId.support, PortfolioSectionId.hero)`.
+- `hideHeaderOnScroll: true` slides the header away while scrolling down and brings it back when scrolling up.
+- `showLogo` / `showMenu: false` drop the logo or the section links and "Let's talk". The logo hides by default next to a back arrow.
 
 ## Sections: reorder, hide, rename, add
 
@@ -157,6 +161,11 @@ does not use the Microsoft Store commerce system". Or use `custom` / `hidden` on
 | `showHeader` | true | The pinned header |
 | `showLanguagePicker` | true | The header's language menu |
 | `showThemeToggle` | true | The header's light / dark switch |
+| `showLogo` | null | The header's logo (and name on wide windows); null: shown unless there's a back arrow |
+| `showMenu` | true | The header's section links and "Let's talk" |
+| `supportStyle` | section | `fullScreen`: support as the whole first screen with "See my work" |
+| `hideHeaderOnScroll` | false | Hide the header while scrolling down |
+| `onBack` | null | A back arrow at the start of the header |
 | `support` | null (`forPlatform`) | The support mode |
 | `supportBuilder` | null | The `custom` support widget |
 | `hiddenProjects` | `{}` | Project or game ids to leave out (`id` in portfolio.json) |

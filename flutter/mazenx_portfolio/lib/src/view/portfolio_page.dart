@@ -306,6 +306,15 @@ class _PortfolioPageState extends State<PortfolioPage> {
       }
     }
     sections.add(('footer', const _Footer()));
+    // The full-screen support style scrolls on to whatever comes next.
+    final supportAt = sections.indexWhere((e) => e.$1 == 'support');
+    if (supportAt >= 0 &&
+        config.supportStyle == PortfolioSupportStyle.fullScreen) {
+      sections[supportAt] = (
+        'support',
+        _SupportScreen(mode: support, next: sections[supportAt + 1].$1),
+      );
+    }
 
     return Directionality(
       textDirection: data.rtl.contains(language)
@@ -322,6 +331,8 @@ class _PortfolioPageState extends State<PortfolioPage> {
             open: _open,
             wide: box.maxWidth >= 760,
             anchor: _anchor,
+            height: box.maxHeight.isFinite ? box.maxHeight : 0,
+            headerHeight: config.showHeader ? theme.size(68) : 0,
             titleOverrides: overrides,
             child: FocusTraversalGroup(
               child: CustomScrollView(
@@ -329,13 +340,16 @@ class _PortfolioPageState extends State<PortfolioPage> {
                 slivers: [
                   if (config.showHeader)
                     SliverPersistentHeader(
-                      pinned: true,
+                      pinned: !config.hideHeaderOnScroll,
+                      floating: config.hideHeaderOnScroll,
                       delegate: _BarDelegate(
                         height: theme.size(68),
                         child: _Header(
                           key: PortfolioPage.headerKey,
                           barKey: _barKey,
-                          nav: nav,
+                          nav: config.showMenu ? nav : const [],
+                          showLogo: config.headerLogo,
+                          onBack: config.onBack,
                           onLanguage: config.showLanguagePicker
                               ? _setLanguage
                               : null,

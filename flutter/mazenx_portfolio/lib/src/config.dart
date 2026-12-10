@@ -28,7 +28,12 @@ class PortfolioConfig {
     this.showHeader = true,
     this.showLanguagePicker = true,
     this.showThemeToggle = true,
+    this.showLogo,
+    this.showMenu = true,
+    this.hideHeaderOnScroll = false,
+    this.onBack,
     this.support,
+    this.supportStyle = PortfolioSupportStyle.section,
     this.supportBuilder,
     this.hiddenProjects = const {},
     this.readCache,
@@ -45,7 +50,12 @@ class PortfolioConfig {
     this.showHeader = true,
     this.showLanguagePicker = true,
     this.showThemeToggle = true,
+    this.showLogo,
+    this.showMenu = true,
+    this.hideHeaderOnScroll = false,
+    this.onBack,
     this.support,
+    this.supportStyle = PortfolioSupportStyle.section,
     this.supportBuilder,
     this.hiddenProjects = const {},
     this.readCache,
@@ -63,7 +73,12 @@ class PortfolioConfig {
     required this.showHeader,
     required this.showLanguagePicker,
     required this.showThemeToggle,
+    required this.showLogo,
+    required this.showMenu,
+    required this.hideHeaderOnScroll,
+    required this.onBack,
     required this.support,
+    required this.supportStyle,
     required this.supportBuilder,
     required this.hiddenProjects,
     required this.readCache,
@@ -101,9 +116,32 @@ class PortfolioConfig {
   /// and passes its look as `PortfolioPage.theme`.
   final bool showThemeToggle;
 
+  /// The header's MazenX logo (and name on wide windows), which scrolls to
+  /// the top. Null: shown unless the header has a back arrow ([onBack]), as
+  /// in an app's own page.
+  final bool? showLogo;
+
+  /// Whether the header shows the logo ([showLogo], or its default).
+  bool get headerLogo => showLogo ?? onBack == null;
+
+  /// The header's section links (a menu on narrow windows) and "Let's talk".
+  final bool showMenu;
+
+  /// Slide the header away while scrolling down and back when scrolling up,
+  /// instead of keeping it pinned.
+  final bool hideHeaderOnScroll;
+
+  /// A back arrow at the start of the header (an app's own page): null, no
+  /// arrow.
+  final VoidCallback? onBack;
+
   /// The tip section. Null: [PortfolioSupport.forPlatform] without store
   /// billing (links on the web and desktop, hidden on Android and iOS).
   final PortfolioSupport? support;
+
+  /// The support section's layout: a section like the others, or the whole
+  /// first screen with a "See my work" button.
+  final PortfolioSupportStyle supportStyle;
 
   /// The widget the [PortfolioSupport.custom] mode shows under the support
   /// note (the app's own store tip buttons). Without it, custom shows
@@ -198,7 +236,12 @@ class PortfolioConfig {
     bool? showHeader,
     bool? showLanguagePicker,
     bool? showThemeToggle,
+    bool? showLogo,
+    bool? showMenu,
+    bool? hideHeaderOnScroll,
+    VoidCallback? onBack,
     PortfolioSupport? support,
+    PortfolioSupportStyle? supportStyle,
     WidgetBuilder? supportBuilder,
     Set<String>? hiddenProjects,
     PortfolioCacheRead? readCache,
@@ -213,7 +256,12 @@ class PortfolioConfig {
     showHeader: showHeader ?? this.showHeader,
     showLanguagePicker: showLanguagePicker ?? this.showLanguagePicker,
     showThemeToggle: showThemeToggle ?? this.showThemeToggle,
+    showLogo: showLogo ?? this.showLogo,
+    showMenu: showMenu ?? this.showMenu,
+    hideHeaderOnScroll: hideHeaderOnScroll ?? this.hideHeaderOnScroll,
+    onBack: onBack ?? this.onBack,
     support: support ?? this.support,
+    supportStyle: supportStyle ?? this.supportStyle,
     supportBuilder: supportBuilder ?? this.supportBuilder,
     hiddenProjects: hiddenProjects ?? this.hiddenProjects,
     readCache: readCache ?? this.readCache,
@@ -231,7 +279,12 @@ class PortfolioConfig {
     bool? showHeader,
     bool? showLanguagePicker,
     bool? showThemeToggle,
+    bool? showLogo,
+    bool? showMenu,
+    bool? hideHeaderOnScroll,
+    VoidCallback? onBack,
     PortfolioSupport? support,
+    PortfolioSupportStyle? supportStyle,
     WidgetBuilder? supportBuilder,
     Set<String>? hiddenProjects,
     PortfolioCacheRead? readCache,
@@ -246,7 +299,12 @@ class PortfolioConfig {
     showHeader: showHeader,
     showLanguagePicker: showLanguagePicker,
     showThemeToggle: showThemeToggle,
+    showLogo: showLogo,
+    showMenu: showMenu,
+    hideHeaderOnScroll: hideHeaderOnScroll,
+    onBack: onBack,
     support: support,
+    supportStyle: supportStyle,
     supportBuilder: supportBuilder,
     hiddenProjects: hiddenProjects,
     readCache: readCache,

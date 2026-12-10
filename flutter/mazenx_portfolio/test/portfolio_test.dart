@@ -369,6 +369,91 @@ void main() {
       expect(scrollable.position.pixels, greaterThan(500));
     });
 
+    testWidgets('the header can have a back arrow and drop its parts', (
+      tester,
+    ) async {
+      var backs = 0;
+      await pumpPage(
+        tester,
+        config: offline.copyWith(
+          // With a back arrow the logo hides by default.
+          onBack: () => backs++,
+          showMenu: false,
+        ),
+      );
+      final bar = find.byKey(PortfolioPage.headerKey);
+      await tester.tap(
+        find.descendant(
+          of: bar,
+          matching: find.byIcon(Icons.arrow_back_rounded),
+        ),
+      );
+      expect(backs, 1);
+      expect(
+        find.descendant(of: bar, matching: find.text('Work')),
+        findsNothing,
+      );
+      expect(
+        find.descendant(of: bar, matching: find.text('MazenX')),
+        findsNothing,
+      );
+    });
+
+    testWidgets('the header hides while scrolling down', (tester) async {
+      await pumpPage(
+        tester,
+        config: offline.copyWith(hideHeaderOnScroll: true),
+      );
+      expect(find.byKey(PortfolioPage.headerKey), findsOneWidget);
+      final page = find
+          .byWidgetPredicate(
+            (w) => w is Scrollable && w.axisDirection == AxisDirection.down,
+          )
+          .first;
+      await tester.drag(page, const Offset(0, -600));
+      await tester.pumpAndSettle();
+      expect(find.byKey(PortfolioPage.headerKey), findsNothing);
+      // A finger moving up the page, with frames while it moves (the header
+      // floats back in only while the scroll is going up).
+      final finger = await tester.startGesture(tester.getCenter(page));
+      for (var i = 0; i < 10; i++) {
+        await finger.moveBy(const Offset(0, 20));
+        await tester.pump();
+      }
+      await finger.up();
+      await tester.pumpAndSettle();
+      expect(find.byKey(PortfolioPage.headerKey), findsOneWidget);
+    });
+
+    testWidgets('full-screen support fills the page and scrolls on', (
+      tester,
+    ) async {
+      await pumpPage(
+        tester,
+        config: offline
+            .copyWith(
+              support: PortfolioSupport.links,
+              supportStyle: PortfolioSupportStyle.fullScreen,
+            )
+            .moveBefore(PortfolioSectionId.support, PortfolioSectionId.hero),
+      );
+      expect(renderedSections(tester).first, 'support');
+      final support = find.byKey(PortfolioPage.sectionKey('support'));
+      // The page is 900 high: support takes all of it below the header.
+      expect(tester.getSize(support).height, greaterThanOrEqualTo(900 - 68));
+      expect(find.text('Tip with PayPal'), findsOneWidget);
+      await tester.tap(find.text('See my work'));
+      await tester.pumpAndSettle();
+      final page = tester.state<ScrollableState>(
+        find
+            .byWidgetPredicate(
+              (w) => w is Scrollable && w.axisDirection == AxisDirection.down,
+            )
+            .first,
+      );
+      expect(page.position.pixels, greaterThan(600));
+    });
+
     testWidgets('hidden projects stay hidden', (tester) async {
       await pumpPage(
         tester,

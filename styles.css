@@ -1250,6 +1250,7 @@ html[data-theme="dark"] .copy-email.is-copied { border-color: #23593a; backgroun
 /* Support my work */
 .support-section { display: grid; grid-template-columns: .9fr 1.1fr; gap: 8vw; align-items: center; padding-top: 68px; padding-bottom: 72px; border-top: 1px solid var(--line); }
 .support-section h2 { margin: 0; font-size: clamp(36px, 4.6vw, 52px); line-height: 1.05; letter-spacing: -.07em; }
+.support-short { display: none; }
 .support-note { margin: 0 0 18px; color: var(--muted); font-size: 13px; line-height: 1.8; max-width: 560px; }
 .support-links { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
 .support-link { position: relative; display: grid; gap: 8px; min-height: 92px; align-content: center; padding: 18px 46px 18px 18px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); color: var(--ink); box-shadow: var(--shadow); transition: border-color .2s ease, transform .2s ease, background-color .2s ease; }
@@ -1263,3 +1264,33 @@ html[dir="rtl"] .support-link { padding: 18px 18px 18px 46px; }
 @media(max-width:850px) { .support-section { grid-template-columns: 1fr; gap: 25px; } }
 @media(max-width:600px) { .support-section h2 { font-size: 39px; } .support-links { grid-template-columns: 1fr; } .support-link { min-height: 78px; } }
 @media(prefers-reduced-motion:reduce) { .support-link:hover { transform: none; } }
+/* Support first on the page: a slim band (title, note, tip buttons in one row), so the work
+   still shows on the first screen. */
+main > .support-section:first-child { width: 100%; padding-inline: max(4vw, 24px); grid-template-columns: auto minmax(0, 1fr); gap: 36px; padding-top: 26px; padding-bottom: 26px; border-top: 0; border-bottom: 1px solid var(--line); }
+main > .support-section:first-child h2 { font-size: clamp(28px, 2.8vw, 38px); }
+main > .support-section:first-child .support-body { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 24px; align-items: center; }
+main > .support-section:first-child .support-note { margin: 0; max-width: none; font-size: 13px; line-height: 1.65; }
+main > .support-section:first-child .support-links { grid-template-columns: repeat(2, minmax(190px, auto)); }
+main > .support-section:first-child .support-link { min-height: 62px; gap: 4px; padding: 12px 42px 12px 16px; }
+html[dir="rtl"] main > .support-section:first-child .support-link { padding: 12px 16px 12px 42px; }
+main > .support-section:first-child + .hero { min-height: 0; padding-top: 36px; }
+/* On phones and narrow windows, the photo leads the hero (it used to sit below the buttons). */
+@media(max-width:850px) { .hero-art { order: -1; height: 260px; } .hero { gap: 24px; } }
+@media(max-width:600px) { .hero-art { height: 230px; } }
+@media(max-width:600px) { main > .support-section:first-child + .hero { padding-top: 24px; } }
+@media(max-width:1180px) { main > .support-section:first-child .support-body { grid-template-columns: 1fr; gap: 14px; } }
+@media(max-width:850px) { main > .support-section:first-child { grid-template-columns: 1fr; gap: 12px; padding-top: 22px; padding-bottom: 22px; } }
+@media(max-width:600px) {
+  main > .support-section:first-child { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 12px; padding-top: 4px; padding-bottom: 6px; }
+  main > .support-section:first-child .eyebrow { display: none; }
+  main > .support-section:first-child .support-intro { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 10px; width: 100%; }
+  main > .support-section:first-child .support-short { display: block; margin: 0; color: var(--muted); font-size: 12px; }
+  main > .support-section:first-child h2 { font-size: 20px; }
+  main > .support-section:first-child .support-body { display: block; }
+  main > .support-section:first-child .support-note { display: none; }
+  main > .support-section:first-child .support-links { display: flex; gap: 6px; }
+  main > .support-section:first-child .support-link { min-height: 0; padding: 5px 12px; border-radius: 999px; box-shadow: none; }
+  html[dir="rtl"] main > .support-section:first-child .support-link { padding: 5px 12px; }
+  main > .support-section:first-child .support-link-label, main > .support-section:first-child .support-link-arrow { display: none; }
+  main > .support-section:first-child .support-link b { font-size: 12px; white-space: nowrap; }
+}

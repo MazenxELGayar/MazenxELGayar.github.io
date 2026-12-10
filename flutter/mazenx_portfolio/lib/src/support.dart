@@ -45,3 +45,14 @@ enum PortfolioSupport {
     }
   }
 }
+
+/// How the support section is laid out.
+enum PortfolioSupportStyle {
+  /// A section like the others: title beside the note and the tip buttons.
+  section,
+
+  /// The first screen: the whole page height, centred, with a "See my work"
+  /// button (and a bouncing arrow) that scrolls on to the next section. Put
+  /// the support section first for this (see the README).
+  fullScreen,
+}
