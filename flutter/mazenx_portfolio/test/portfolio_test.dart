@@ -196,6 +196,19 @@ void main() {
       expect(missing, isEmpty);
     });
 
+    test('an image says how it is cropped', () {
+      PortfolioImage img(Object? align) =>
+          PortfolioImage.parse({'src': 'a.webp', 'align': align})!;
+      expect(img('top').alignment, Alignment.topCenter);
+      expect(img('bottom-right').alignment, Alignment.bottomRight);
+      expect(img('center').alignment, Alignment.center);
+      expect(img(null).alignment, Alignment.center);
+      expect(img('sideways').alignment, Alignment.center);
+      expect(img(3).align, isNull);
+      final data = PortfolioData.parse(snapshot);
+      expect(data.educationPhoto!.alignment, Alignment.topCenter);
+    });
+
     test('a broken file is a FormatException', () {
       expect(() => PortfolioData.parse('{}'), throwsFormatException);
       expect(() => PortfolioData.parse('not json'), throwsFormatException);
@@ -494,6 +507,27 @@ void main() {
       );
       // The title's own span (under the default text style) has the size.
       expect(text.text.toStringDeep(), contains('size: 77.0'));
+    });
+
+    testWidgets('the image builder gets each picture\'s alignment', (
+      tester,
+    ) async {
+      final specs = <PortfolioImageSpec>[];
+      await pumpPage(
+        tester,
+        theme: PortfolioTheme.myflixDark().copyWith(
+          animate: false,
+          imageBuilder: (_, spec) {
+            specs.add(spec);
+            return spec.defaultImage;
+          },
+        ),
+      );
+      final photo = specs.firstWhere(
+        (s) => s.asset.endsWith('graduation-photo.webp'),
+      );
+      expect(photo.alignment, Alignment.topCenter);
+      expect(specs.where((s) => s.alignment == Alignment.center), isNotEmpty);
     });
 
     testWidgets('a button builder replaces the default buttons', (

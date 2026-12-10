@@ -1,6 +1,7 @@
 import 'dart:convert';
 
 import 'package:flutter/foundation.dart';
+import 'package:flutter/painting.dart' show Alignment;
 
 import 'section.dart';
 
@@ -41,6 +42,7 @@ class PortfolioImage {
     this.darkTint,
     this.lightTint,
     this.alt,
+    this.align,
   });
 
   /// Path relative to [PortfolioData.baseUrl].
@@ -58,6 +60,28 @@ class PortfolioImage {
   /// Describes the picture (English).
   final String? alt;
 
+  /// Which part stays in view when the picture is cropped to fill a box:
+  /// `top`, `bottom`, `left`, `right`, `top-left`, `top-right`, `bottom-left`,
+  /// `bottom-right` or `center`. Null when the JSON doesn't say.
+  final String? align;
+
+  /// [align] as an [Alignment]; [Alignment.center] when missing or unknown.
+  Alignment get alignment => alignmentOf(align) ?? Alignment.center;
+
+  /// The [Alignment] for an `align` value, or null for a missing or unknown one.
+  static Alignment? alignmentOf(String? align) => switch (align) {
+    'top' => Alignment.topCenter,
+    'bottom' => Alignment.bottomCenter,
+    'left' => Alignment.centerLeft,
+    'right' => Alignment.centerRight,
+    'top-left' => Alignment.topLeft,
+    'top-right' => Alignment.topRight,
+    'bottom-left' => Alignment.bottomLeft,
+    'bottom-right' => Alignment.bottomRight,
+    'center' => Alignment.center,
+    _ => null,
+  };
+
   static PortfolioImage? parse(Object? json) {
     if (json is! Map || json['src'] is! String) return null;
     return PortfolioImage(
@@ -66,6 +90,7 @@ class PortfolioImage {
       darkTint: json['darkTint'] as String?,
       lightTint: json['lightTint'] as String?,
       alt: json['alt'] as String?,
+      align: json['align'] is String ? json['align'] as String : null,
     );
   }
 

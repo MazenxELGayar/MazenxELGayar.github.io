@@ -393,6 +393,8 @@ class _Picture extends StatelessWidget {
   final BoxFit fit;
   final double? width;
   final double? height;
+
+  /// Used when the image doesn't give its own `align` (older JSON).
   final Alignment alignment;
 
   static const _package = 'mazenx_portfolio';
@@ -405,6 +407,7 @@ class _Picture extends StatelessWidget {
     final theme = scope.theme;
     final dark = theme.isDark;
     final path = img.pathFor(dark: dark);
+    final alignment = PortfolioImage.alignmentOf(img.align) ?? this.alignment;
     final asset = 'assets/images/${PortfolioImage.bundledName(path)}';
     final url = scope.config.networkImages && !path.endsWith('.svg')
         ? scope.data.url(path)
@@ -452,6 +455,7 @@ class _Picture extends StatelessWidget {
         asset: asset,
         package: _package,
         fit: fit,
+        alignment: alignment,
         width: width,
         height: height,
         color: color,

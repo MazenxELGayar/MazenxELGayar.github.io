@@ -72,6 +72,7 @@ class PortfolioImageSpec {
     required this.asset,
     required this.package,
     required this.fit,
+    this.alignment = Alignment.center,
     this.width,
     this.height,
     this.color,
@@ -87,6 +88,10 @@ class PortfolioImageSpec {
   final String asset;
   final String package;
   final BoxFit fit;
+
+  /// Which part of the picture stays in view when [fit] crops it (the
+  /// education photo keeps the top, so heads aren't cut off).
+  final Alignment alignment;
   final double? width;
   final double? height;
 

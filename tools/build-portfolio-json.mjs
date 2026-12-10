@@ -15,9 +15,10 @@
 //   - Strings keep <em>…</em> around the accent part of a title; everything else is plain text
 //     with \n for line breaks.
 //   - Image and file paths are relative to baseUrl. An image is {"src", "srcDark"?,
-//     "darkTint"?, "lightTint"?, "alt"?}: srcDark replaces src on a dark page; a tint ("white"
-//     or "ink") recolours the picture to one colour in that mode, as the site does with
-//     filters.
+//     "darkTint"?, "lightTint"?, "alt"?, "align"?}: srcDark replaces src on a dark page; a tint
+//     ("white" or "ink") recolours the picture to one colour in that mode, as the site does
+//     with filters; align ("top", "bottom", "left", "right", "top-left"…, default centre, from
+//     the img's data-align) says which part stays when the picture is cropped to fill a box.
 //   - A link is {"text", "url", "icon"}; a url starting with # points to a section ("#work")
 //     or a project ("#project-packages") on the same page.
 //
@@ -191,6 +192,7 @@ function image(el) {
   if (whiteBox || [...whiteInDark.img].some((c) => hasClass(shownDark, c))) result.darkTint = 'white';
   if (hasClass(light, 'filter-ink')) result.lightTint = 'ink';
   if (light.attrs.alt) result.alt = light.attrs.alt;
+  if (light.attrs['data-align']) result.align = light.attrs['data-align'];
   return result;
 }
 
