@@ -1311,16 +1311,31 @@ class _Gallery extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = context.pt;
     final gap = theme.gridGap * 0.7;
-    Widget photo(PortfolioPhoto p, double ratio) => ClipRRect(
-      borderRadius: BorderRadius.circular(theme.imageRadius),
-      child: AspectRatio(aspectRatio: ratio, child: _Picture(p.image)),
-    );
+    // Each photo with its caption (the site's description, in English).
+    Widget photo(PortfolioPhoto p, double ratio) {
+      final caption = p.image.alt;
+      return Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          ClipRRect(
+            borderRadius: BorderRadius.circular(theme.imageRadius),
+            child: AspectRatio(aspectRatio: ratio, child: _Picture(p.image)),
+          ),
+          if (caption != null && caption.isNotEmpty) ...[
+            SizedBox(height: context.s(8)),
+            Text(caption, style: theme.style(PortfolioTextRole.caption)),
+          ],
+        ],
+      );
+    }
+
     final rows = <Widget>[];
     final pending = <PortfolioPhoto>[];
     void flush() {
       if (pending.isEmpty) return;
       rows.add(
         Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             for (final (i, p) in pending.indexed) ...[
               if (i > 0) SizedBox(width: gap),
