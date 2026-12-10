@@ -62,7 +62,7 @@
   <link rel="icon" href="assets/mazenx-square.webp" type="image/png">
   <link rel="apple-touch-icon" href="assets/mazenx-square.webp"><link rel="manifest" href="site.webmanifest">
   <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;500;600;700;800&family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;500;600;700;800&family=Bebas+Neue&family=DM+Mono:wght@400;500&family=Inter:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <script src="translations.js?v=recruiter-20261110"></script>
   <script>
     // Prevent dark-mode & language flash: apply theme and initial language immediately before paint
@@ -70,6 +70,13 @@
       var t = localStorage.getItem('portfolio-theme');
       if (!t) t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
       document.documentElement.dataset.theme = t;
+
+      // Look: "myflix" (default, myflix.css) or "classic" (the original look, kept but unused).
+      // ?skin=classic or ?skin=myflix switches and remembers it.
+      var s = new URLSearchParams(location.search).get('skin');
+      if (s === 'classic' || s === 'myflix') localStorage.setItem('portfolio-skin', s);
+      else s = localStorage.getItem('portfolio-skin');
+      if (s !== 'classic') document.documentElement.dataset.skin = 'myflix';
       document.documentElement.classList.add('js');
 
       var l = localStorage.getItem('portfolio-lang');
@@ -86,7 +93,7 @@
       }
     })();
   </script>
-  <link rel="stylesheet" href="styles.css?v=recruiter-20261110"><script src="script.js?v=recruiter-20261110" defer></script>
+  <link rel="stylesheet" href="styles.css?v=myflix-20261210"><link rel="stylesheet" href="myflix-colors.css?v=myflix-20261210"><link rel="stylesheet" href="myflix.css?v=myflix-20261210"><script src="script.js?v=myflix-20261210" defer></script>
 </head>
 <body>
   <script type="application/ld+json">

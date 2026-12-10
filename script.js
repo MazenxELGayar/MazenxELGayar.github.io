@@ -123,6 +123,12 @@ function setTheme(theme, persist = false) {
   themeButton.textContent = target === 'dark' ? (dict.nav_theme_dark || '◐ Dark mode') : (dict.nav_theme_light || '☼ Light mode');
   themeButton.setAttribute('aria-label', 'Switch to ' + target + ' mode');
   if (persist) localStorage.setItem('portfolio-theme', theme);
+  const skin = document.documentElement.dataset.skin === 'myflix' ? 'myflix' : 'classic';
+  const colors = { myflix: { light: '#f4f4f5', dark: '#0f0f12' }, classic: { light: '#f6f5f0', dark: '#101827' } };
+  document.querySelectorAll('meta[name="theme-color"]').forEach((meta) => {
+    const media = meta.getAttribute('media') || '';
+    meta.setAttribute('content', colors[skin][media.includes('dark') ? 'dark' : 'light']);
+  });
 }
 
 function applyLanguage(lang, persist = false) {
