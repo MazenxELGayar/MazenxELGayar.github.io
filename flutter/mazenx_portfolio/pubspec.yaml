@@ -1,0 +1,27 @@
+name: mazenx_portfolio
+description: Mazen EL-Gayar's portfolio as a Flutter screen. Content loads live from mazenxelgayar.github.io, with a bundled copy for offline use.
+version: 0.1.0
+publish_to: none
+repository: https://github.com/MazenxELGayar/MazenxELGayar.github.io/tree/main/flutter/mazenx_portfolio
+
+environment:
+  sdk: '>=3.10.0 <4.0.0'
+  flutter: '>=3.38.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+  # Fetches the live portfolio.json (works on every platform, including the web).
+  http: ^1.6.0
+  url_launcher: ^6.3.3
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/portfolio.json
+    - assets/images/

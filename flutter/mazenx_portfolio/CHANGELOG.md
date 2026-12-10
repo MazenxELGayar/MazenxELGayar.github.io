@@ -1,0 +1,20 @@
+# Changelog
+
+## 0.1.0 - 2026-12-10
+
+- First version: the portfolio as a Flutter screen, with every section of
+  mazenxelgayar.github.io (work, experience, MazenX Studio, about and toolkit, languages,
+  education, honors, contact, support).
+- Content loads live from https://mazenxelgayar.github.io/portfolio.json, cached through
+  callbacks, with a bundled copy for the first run and offline use. Images load from the site
+  with bundled fallbacks.
+- 12 languages; right to left for Arabic.
+- Full theming (`PortfolioTheme`): every colour, a text style per role, shapes, spacing, icons,
+  motion, plus builders to swap buttons, chips, images, section titles and project cards.
+- Support section follows store rules (`PortfolioSupport`): payment links never on Android or
+  iOS; apps there pass their own store-billing widget.
+- Sections as a list (`PortfolioConfig.sections`): reorder, hide, rename (`titleOverride`) and
+  add the app's own (`PortfolioSection.custom`), with helpers (`without`, `moveBefore`,
+  `insertAfter`…). Apps on `PortfolioConfig.defaults()` follow the site's order from the JSON.
+- The site's header: section links, language menu, light / dark switch and "Let's talk". Apps
+  with their own settings hide the language menu and the switch.
