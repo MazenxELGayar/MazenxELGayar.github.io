@@ -487,6 +487,10 @@ body.nav-locked {
 /* Hide text labels below logos */
 .app-logo > span:last-child { display: none; }
 .app-logo .filter-white { filter: brightness(0) invert(1)!important; }
+/* A logo that is a picture with its own background fills its tile edge to edge (the apps read the
+   same class: tools/build-portfolio-json.mjs). */
+.app-logo.app-logo-fill { padding: 0; }
+.app-logo.app-logo-fill > img.app-logo-img { object-fit: cover; }
 .leango-apps .app-logo { width: 68px; height: 68px; min-height: 68px; }
 .leango-apps .app-logo .cil-logo { width: 100%; height: 100%; max-width: 100%; max-height: 100%; padding: 0; border: 0; border-radius: 0; background: transparent; transform: none; object-fit: contain; }
 .leango-apps .cil-dashboard-tile { position: relative; }
@@ -1252,17 +1256,18 @@ html[data-theme="dark"] .copy-email.is-copied { border-color: #23593a; backgroun
 .support-section h2 { margin: 0; font-size: clamp(36px, 4.6vw, 52px); line-height: 1.05; letter-spacing: -.07em; }
 .support-short { display: none; }
 .support-note { margin: 0 0 18px; color: var(--muted); font-size: 13px; line-height: 1.8; max-width: 560px; }
-.support-links { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
-.support-link { position: relative; display: grid; gap: 8px; min-height: 92px; align-content: center; padding: 18px 46px 18px 18px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); color: var(--ink); box-shadow: var(--shadow); transition: border-color .2s ease, transform .2s ease, background-color .2s ease; }
-.support-link b { font-size: 15px; letter-spacing: -.02em; }
-.support-link-label { color: var(--muted); font: 600 10px var(--mono); letter-spacing: .12em; }
-.support-link-arrow { position: absolute; inset-inline-end: 18px; top: 50%; transform: translateY(-50%); color: var(--accent); font-weight: 800; }
-.support-link:hover { border-color: var(--accent); transform: translateY(-2px); }
-.support-link:hover b { color: var(--accent); }
-html[data-theme="dark"] .support-link:hover b, html[data-theme="dark"] .support-link-arrow { color: #9db1ee; }
-html[dir="rtl"] .support-link { padding: 18px 18px 18px 46px; }
+.support-links { display: flex; flex-wrap: wrap; gap: 10px; }
+/* Tip links are the site's primary buttons (the same fill, radius, font and hover as "Let's talk"),
+   with the region as a small line above the name. */
+.support-link { position: relative; display: inline-flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 2px; min-height: 46px; padding: 7px 40px 7px 18px; border: 1px solid var(--accent); border-radius: 8px; background: var(--accent); color: #fff; font-family: var(--sans); transition: background-color .2s ease, border-color .2s ease, transform .2s ease; }
+.support-link b { color: inherit; font-size: 12px; font-weight: 800; letter-spacing: 0; white-space: nowrap; }
+.support-link-label { color: inherit; opacity: .78; font: 600 9px var(--mono); letter-spacing: .12em; white-space: nowrap; }
+.support-link-arrow { position: absolute; inset-inline-end: 16px; top: 50%; transform: translateY(-50%); color: inherit; font-weight: 800; }
+.support-link:hover { border-color: var(--accent-strong); background: var(--accent-strong); color: #fff; transform: translateY(-1px); }
+.support-link:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+html[dir="rtl"] .support-link { padding: 7px 18px 7px 40px; }
 @media(max-width:850px) { .support-section { grid-template-columns: 1fr; gap: 25px; } }
-@media(max-width:600px) { .support-section h2 { font-size: 39px; } .support-links { grid-template-columns: 1fr; } .support-link { min-height: 78px; } }
+@media(max-width:600px) { .support-section h2 { font-size: 39px; } }
 @media(prefers-reduced-motion:reduce) { .support-link:hover { transform: none; } }
 /* Support first on the page: a slim band (title, note, tip buttons in one row), so the work
    still shows on the first screen. */
@@ -1270,9 +1275,6 @@ main > .support-section:first-child { width: 100%; padding-inline: max(4vw, 24px
 main > .support-section:first-child h2 { font-size: clamp(28px, 2.8vw, 38px); }
 main > .support-section:first-child .support-body { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 24px; align-items: center; }
 main > .support-section:first-child .support-note { margin: 0; max-width: none; font-size: 13px; line-height: 1.65; }
-main > .support-section:first-child .support-links { grid-template-columns: repeat(2, minmax(190px, auto)); }
-main > .support-section:first-child .support-link { min-height: 62px; gap: 4px; padding: 12px 42px 12px 16px; }
-html[dir="rtl"] main > .support-section:first-child .support-link { padding: 12px 16px 12px 42px; }
 main > .support-section:first-child + .hero { min-height: 0; padding-top: 36px; }
 /* On phones and narrow windows, the photo leads the hero (it used to sit below the buttons). */
 @media(max-width:850px) { .hero-art { order: -1; height: 260px; } .hero { gap: 24px; } }
@@ -1288,9 +1290,17 @@ main > .support-section:first-child + .hero { min-height: 0; padding-top: 36px; 
   main > .support-section:first-child h2 { font-size: 20px; }
   main > .support-section:first-child .support-body { display: block; }
   main > .support-section:first-child .support-note { display: none; }
-  main > .support-section:first-child .support-links { display: flex; gap: 6px; }
-  main > .support-section:first-child .support-link { min-height: 0; padding: 5px 12px; border-radius: 999px; box-shadow: none; }
-  html[dir="rtl"] main > .support-section:first-child .support-link { padding: 5px 12px; }
+  main > .support-section:first-child .support-links { gap: 6px; }
+  main > .support-section:first-child .support-link, html[dir="rtl"] main > .support-section:first-child .support-link { min-height: 34px; padding: 6px 14px; }
   main > .support-section:first-child .support-link-label, main > .support-section:first-child .support-link-arrow { display: none; }
-  main > .support-section:first-child .support-link b { font-size: 12px; white-space: nowrap; }
+}
+/* Narrow phones (320–430px): long words in some languages ("Фундаментальная", "Fundiertes")
+   must wrap inside the column instead of running off the screen. */
+h1, h2, h3, .eyebrow, .hero-lede { overflow-wrap: break-word; hyphens: auto; }
+@media(max-width:600px) {
+  .timeline-meta { flex-wrap: wrap; white-space: normal; }
+  .timeline-meta > span { white-space: nowrap; }
+}
+@media(max-width:430px) {
+  .toolkit-grid h2, .section-heading h2, .languages-section h2, .education-section h2, .education-text h2, .honors-intro h2, .studio-heading h2 { font-size: clamp(30px, 10vw, 39px); }
 }

@@ -164,10 +164,19 @@ class PortfolioFact {
 /// An app of a project, shown as a small tile.
 @immutable
 class PortfolioApp {
-  const PortfolioApp({required this.image, required this.name, this.caption});
+  const PortfolioApp({
+    required this.image,
+    required this.name,
+    this.caption,
+    this.fills = false,
+  });
 
   final PortfolioImage image;
   final String name;
+
+  /// The logo is a picture with its own background (Penguin Staff's orange
+  /// square): it fills the tile edge to edge instead of sitting on it.
+  final bool fills;
 
   /// A small badge on the tile ("Web").
   final PortfolioString? caption;
@@ -180,6 +189,7 @@ class PortfolioApp {
       image: image,
       name: json['name'] as String? ?? '',
       caption: PortfolioString.parse(json['caption']),
+      fills: json['fills'] == true,
     );
   }
 }

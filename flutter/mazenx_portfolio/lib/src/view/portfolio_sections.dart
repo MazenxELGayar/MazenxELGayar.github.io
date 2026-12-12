@@ -695,7 +695,12 @@ class _AppTile extends StatelessWidget {
         child: Stack(
           clipBehavior: Clip.none,
           children: [
-            _LogoTile(app.image, size: context.s(64), fallback: app.name),
+            _LogoTile(
+              app.image,
+              size: context.s(64),
+              fills: app.fills,
+              fallback: app.name,
+            ),
             if (caption != null)
               PositionedDirectional(
                 bottom: context.s(4),
@@ -1667,51 +1672,48 @@ class _SupportLink extends StatelessWidget {
   /// Less padding, for the slim band.
   final bool compact;
 
+  /// The page's filled button (fill, text colour, radius and hover), with the
+  /// region ("In Egypt") as a small line above the name, like the site.
   @override
   Widget build(BuildContext context) {
     final theme = context.pt;
+    final fg = theme.buttonText;
+    final label = theme.style(PortfolioTextRole.button, color: fg);
     final icon = theme.icon(link.icon);
     return _Pressable(
-      radius: BorderRadius.circular(theme.cardRadius),
-      color: theme.surface,
-      border: Border.all(color: theme.cardBorder, width: theme.borderWidth),
+      radius: BorderRadius.circular(theme.buttonRadius),
+      color: theme.buttonBackground,
       onTap: () => context.scope.open(link.url),
       child: Padding(
-        padding: compact
-            ? EdgeInsets.symmetric(
-                horizontal: context.s(16),
-                vertical: context.s(12),
-              )
-            : theme.cardPadding,
+        padding: EdgeInsets.symmetric(
+          horizontal: context.s(compact ? 18 : 22),
+          vertical: context.s(compact ? 9 : 12),
+        ),
         child: Row(
           children: [
             if (icon != null) ...[
-              Icon(icon, color: theme.accent, size: context.s(22)),
-              SizedBox(width: context.s(12)),
+              Icon(icon, color: fg, size: context.s(18)),
+              SizedBox(width: context.s(10)),
             ],
             Expanded(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
+                mainAxisSize: MainAxisSize.min,
                 children: [
                   if (link.caption != null)
                     Text(
                       context.tr(link.caption),
-                      style: theme.style(PortfolioTextRole.cardSubtitle),
+                      style: theme.style(
+                        PortfolioTextRole.cardSubtitle,
+                        color: fg.withValues(alpha: 0.8),
+                      ),
                     ),
-                  SizedBox(height: context.s(4)),
-                  Text(
-                    context.tr(link.text),
-                    style: theme
-                        .style(PortfolioTextRole.link)
-                        .copyWith(fontWeight: FontWeight.w700),
-                  ),
+                  Text(context.tr(link.text), style: label),
                 ],
               ),
             ),
-            Text(
-              _arrow(context),
-              style: theme.style(PortfolioTextRole.link, color: theme.accent),
-            ),
+            SizedBox(width: context.s(10)),
+            Text(_arrow(context), style: label),
           ],
         ),
       ),

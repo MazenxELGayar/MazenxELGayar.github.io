@@ -261,6 +261,8 @@ function project(article) {
         image: image(tile),
         name: tile.attrs.title ?? all(tile, 'img')[0]?.attrs.alt ?? '',
         ...(caption ? { caption: { t: tidy(textOf(caption)) } } : {}),
+        // A picture with its own background (class app-logo-fill): it fills the tile.
+        ...(hasClass(tile, 'app-logo-fill') ? { fills: true } : {}),
       };
     }),
     links: all(info, '.project-links a').map(link),

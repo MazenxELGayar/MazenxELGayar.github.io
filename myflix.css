@@ -79,7 +79,7 @@ html[data-skin="myflix"] :is(.project-topline, .timeline-date, .employment-type,
 }
 
 /* Pill buttons and links, like the apps. */
-html[data-skin="myflix"] :is(.button, .nav-cta, .project-links a, .contribution summary, .see-more) {
+html[data-skin="myflix"] :is(.button, .nav-cta, .project-links a, .contribution summary, .see-more, .support-link) {
   border-radius: 999px;
 }
 html[data-skin="myflix"] :is(.button-primary, .nav-cta) { background: var(--accent); }
@@ -101,6 +101,11 @@ html[data-skin="myflix"][data-theme="dark"] .contribution summary:hover {
   background: var(--accent-strong);
   color: #ffffff;
 }
+/* Tip buttons: the same red as "Let's talk", white text, in both modes. */
+html[data-skin="myflix"] .support-link { border-color: var(--accent); background: var(--accent); color: #ffffff; }
+html[data-skin="myflix"] .support-link:hover { border-color: var(--accent-strong); background: var(--accent-strong); color: #ffffff; }
+html[data-skin="myflix"][data-theme="dark"] .support-link { border-color: var(--accent-strong); background: var(--accent-strong); }
+html[data-skin="myflix"][data-theme="dark"] .support-link:hover { border-color: var(--accent); background: var(--accent); }
 html[data-skin="myflix"] :is(a, button, summary):focus-visible { outline-color: var(--accent); }
 
 /* "Open to work" pill: MyFlix red instead of green. */
@@ -133,8 +138,10 @@ html[data-skin="myflix"][data-theme="dark"] :is(.healthcare-visual, .penguin-vis
 html[data-skin="myflix"] .aware-visual,
 html[data-skin="myflix"][data-theme="dark"] .aware-visual { background: var(--visual-bg-dark); }
 html[data-skin="myflix"] .visual-label { border-color: #ffffff40; background: #0f0f12cc; }
-/* The second Penguin tile (Penguin Staff) was orange. */
-html[data-skin="myflix"] .penguin-apps .penguin-staff-tile { background-color: var(--surface) !important; border-color: var(--line); }
+/* Penguin Staff's icon is a full orange square: the tile takes the same orange (border too) in
+   both modes, so no light or dark frame shows around it. */
+html[data-skin="myflix"] .penguin-apps .penguin-staff-tile,
+html[data-skin="myflix"][data-theme="dark"] .penguin-apps .penguin-staff-tile { padding: 0; background-color: #e57d4d !important; border-color: #e57d4d; }
 /* Company logos on the experience timeline: no white tiles in dark mode. */
 html[data-skin="myflix"][data-theme="dark"] .experience-company { border-color: var(--line); background: var(--surface-soft); }
 

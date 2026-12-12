@@ -87,6 +87,8 @@
 :where(html[data-skin="myflix"]) .availability { border: 1px solid #b9e4c9; background: #ecf9f1; color: #17663a; }
 :where(html[data-skin="myflix"]) .availability-dot { background: #22a356; box-shadow: 0 0 0 0 #22a35666; }
 :where(html[data-skin="myflix"]) .copy-email.is-copied { border-color: #22a356; background: #ecf9f1; color: #17663a; }
+:where(html[data-skin="myflix"]) .support-link { color: #ffffff; }
+:where(html[data-skin="myflix"]) .support-link:hover { color: #ffffff; }
 html[data-skin="myflix"][data-theme="dark"] .myflix-apps .app-logo { background: #000000; border-color: #000000; }
 html[data-skin="myflix"][data-theme="dark"] { --page:#19191e; --surface:#23232a; --surface-soft:#2a2a31; --ink:#f5f5f5; --muted:#bebec3; --line:#3f3f4b; --accent:#e52c45; --accent-strong:#ce1a32; --accent-pale:#cc1931; --night:#141417; --shadow:0 16px 42px #09090b70; }
 html[data-skin="myflix"][data-theme="dark"] .site-header { background:#19191eed; }
@@ -165,4 +167,3 @@ html[data-skin="myflix"][data-theme="dark"] .project-dialog { border-color:#4848
 html[data-skin="myflix"][data-theme="dark"] .dialog-contribution { border-color:#484855; border-left-color:#ea5367; }
 html[data-skin="myflix"][data-theme="dark"] .availability { border-color: #23593a; background: #12301f; color: #8fe0ae; }
 html[data-skin="myflix"][data-theme="dark"] .copy-email.is-copied { border-color: #23593a; background: #12301f; color: #8fe0ae; }
-html[data-skin="myflix"][data-theme="dark"] .support-link:hover b, html[data-skin="myflix"][data-theme="dark"] .support-link-arrow { color: #ea5367; }

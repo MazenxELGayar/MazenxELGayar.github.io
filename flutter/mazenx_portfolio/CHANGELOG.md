@@ -9,6 +9,11 @@
 - Each picture can say how it is cropped (`"align": "top"` in `portfolio.json`, from the site's
   `data-align`): `PortfolioImage.alignment`, and `PortfolioImageSpec.alignment` for apps with
   their own `imageBuilder`. The education photo keeps the top, so heads aren't cut off.
+- An app logo with its own background (Penguin Staff's orange square) fills its tile edge to
+  edge (`"fills": true` in `portfolio.json`, from the site's `app-logo-fill` class), with no
+  dark frame around it.
+- The support links are the page's filled buttons (fill, white text, radius and hover), not
+  white cards.
 
 ## 0.1.0 - 2026-12-10
 
