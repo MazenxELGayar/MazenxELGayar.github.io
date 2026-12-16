@@ -531,6 +531,8 @@ class PortfolioTheme {
     'top': Icons.arrow_upward_rounded,
     'expand': Icons.add_rounded,
     'collapse': Icons.remove_rounded,
+    'logout': Icons.logout_rounded,
+    'refresh': Icons.refresh_rounded,
   };
 
   /// The icon called [name], or null.

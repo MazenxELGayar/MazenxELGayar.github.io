@@ -2,6 +2,13 @@
 
 ## Unreleased
 
+- `PortfolioStoreSupport` (optional): tips and a monthly membership through an app's store
+  billing, for its `supportBuilder`. Sign-in card, where the person stands, a one-time / monthly
+  switch and the tiers as cards (two columns on a phone, more on wider windows), in the page's
+  look. The app passes the words (`PortfolioStoreSupportLabels`), its standing
+  (`PortfolioSupporterStanding`) and the tiers (`PortfolioTierOffer`, with an optional `period`).
+- On a wide window, an app's own support widget (`PortfolioSupport.custom`, section style) sits
+  beside the title and note in a centred column, instead of a narrow column at the edge.
 - The header can start with a back arrow (`onBack`), hide while scrolling down
   (`hideHeaderOnScroll`), and drop its logo (`showLogo`) or section links (`showMenu`).
 - `supportStyle: PortfolioSupportStyle.fullScreen`: support as the whole first screen, with a

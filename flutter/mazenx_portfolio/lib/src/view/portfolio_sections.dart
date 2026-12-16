@@ -1404,11 +1404,39 @@ class _Support extends StatelessWidget {
             ],
           )
         : ConstrainedBox(
-            constraints: BoxConstraints(maxWidth: context.s(360)),
+            constraints: BoxConstraints(maxWidth: context.s(620)),
             child: scope.config.supportBuilder!(context),
           );
     final band = LayoutBuilder(
       builder: (context, box) {
+        // The app's own tiers are a tall panel: on a wide window it sits
+        // beside the title and note, both from the top, in a centred column,
+        // instead of a slim column at the window's edge.
+        if (mode == PortfolioSupport.custom && box.maxWidth >= context.s(900)) {
+          return Center(
+            child: ConstrainedBox(
+              constraints: BoxConstraints(maxWidth: context.s(1240)),
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Expanded(
+                    flex: 5,
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        title,
+                        SizedBox(height: context.s(12)),
+                        note,
+                      ],
+                    ),
+                  ),
+                  SizedBox(width: context.s(48)),
+                  Expanded(flex: 6, child: tips),
+                ],
+              ),
+            ),
+          );
+        }
         // One row when there's room for it; stacked otherwise.
         if (box.maxWidth >= context.s(1000)) {
           return Row(

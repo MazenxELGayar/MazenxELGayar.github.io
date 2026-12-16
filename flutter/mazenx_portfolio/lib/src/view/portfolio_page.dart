@@ -8,12 +8,14 @@ import 'package:url_launcher/url_launcher.dart';
 
 import '../config.dart';
 import '../section.dart';
+import '../store_support.dart';
 import '../data.dart';
 import '../loader.dart';
 import '../support.dart';
 import '../theme.dart';
 
 part 'portfolio_sections.dart';
+part 'portfolio_store_support.dart';
 part 'portfolio_widgets.dart';
 
 /// Mazen's portfolio as a scrolling page body: everything on
