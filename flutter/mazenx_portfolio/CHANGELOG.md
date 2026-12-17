@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- A tier's price and its period shrink to fit the card instead of being cut off with "…".
 - `PortfolioStoreSupport` (optional): tips and a monthly membership through an app's store
   billing, for its `supportBuilder`. Sign-in card, where the person stands, a one-time / monthly
   switch and the tiers as cards (two columns on a phone, more on wider windows), in the page's

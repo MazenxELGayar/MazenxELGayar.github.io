@@ -510,23 +510,30 @@ class _TierTileState extends State<_TierTile> {
                   overflow: TextOverflow.ellipsis,
                   style: theme.style(PortfolioTextRole.cardSubtitle),
                 ),
-                Text.rich(
-                  TextSpan(
-                    text: o.price,
-                    style: theme.style(
-                      PortfolioTextRole.cardTitle,
-                      color: theme.accent,
+                // The whole price and its period, shrunk to fit the tile
+                // when the store's price is long ("EGP 1,250.00 / month"):
+                // never cut off.
+                FittedBox(
+                  fit: BoxFit.scaleDown,
+                  alignment: AlignmentDirectional.centerStart,
+                  child: Text.rich(
+                    TextSpan(
+                      text: o.price,
+                      style: theme.style(
+                        PortfolioTextRole.cardTitle,
+                        color: theme.accent,
+                      ),
+                      children: [
+                        if (o.period case final period?)
+                          TextSpan(
+                            text: ' $period',
+                            style: theme.style(PortfolioTextRole.caption),
+                          ),
+                      ],
                     ),
-                    children: [
-                      if (o.period case final period?)
-                        TextSpan(
-                          text: ' $period',
-                          style: theme.style(PortfolioTextRole.caption),
-                        ),
-                    ],
+                    maxLines: 1,
+                    softWrap: false,
                   ),
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
                 ),
               ],
             ),

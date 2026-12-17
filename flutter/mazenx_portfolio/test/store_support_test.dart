@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mazenx_portfolio/mazenx_portfolio.dart';
 
@@ -114,5 +115,31 @@ void main() {
     );
     await tapText(tester, 'Try again');
     expect(retried, 1);
+  });
+
+  testWidgets('a long price and its period show in full on a phone', (
+    tester,
+  ) async {
+    await pumpPanel(
+      tester,
+      () => panel(
+        tips: const [],
+        memberships: const [
+          PortfolioTierOffer(
+            name: 'Executive Producer',
+            price: 'EGP 12,345.00',
+            period: '/ month',
+          ),
+        ],
+      ),
+      size: const Size(390, 844),
+    );
+    await tapText(tester, 'Monthly');
+    final price = find.textContaining('EGP 12,345.00', findRichText: true);
+    await scrollTo(tester, price);
+    final paragraph = tester.renderObject<RenderParagraph>(price);
+    expect(paragraph.text.toPlainText(), 'EGP 12,345.00 / month');
+    expect(paragraph.didExceedMaxLines, isFalse);
+    expect(tester.takeException(), isNull);
   });
 }
