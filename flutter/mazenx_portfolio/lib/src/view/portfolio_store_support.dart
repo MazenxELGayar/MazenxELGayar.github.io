@@ -252,7 +252,9 @@ class _StandingCard extends StatelessWidget {
                     ),
                     Text(
                       tier ?? '—',
-                      maxLines: 1,
+                      // Two lines: a long tier name in the display font
+                      // ("Executive Producer") shows whole on a phone.
+                      maxLines: 2,
                       overflow: TextOverflow.ellipsis,
                       style: theme.style(PortfolioTextRole.sectionTitle),
                     ),
