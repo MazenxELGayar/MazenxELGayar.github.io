@@ -20,7 +20,7 @@
 <main>
 <p class="muted"><a href="./">← MyFlix</a></p>
 <h1>MyFlix <span>Plus</span> &amp; MyFlix Remote</h1>
-<p class="muted">Privacy Policy · Last updated 10 December 2026</p>
+<p class="muted">Privacy Policy · Last updated 21 December 2026</p>
 <p>This policy covers the apps MyFlix Plus and MyFlix Remote ("the apps") on Android, iOS, Windows, macOS and Linux, published by MazenX ("we"). In short: your videos and your viewing history stay on your own devices. There are no ads, no analytics and no tracking. You don't need an account; you sign in with Google only if you choose to support MyFlix. Our only server is a small helper that lets your devices find each other and keeps a record of support, and it never sees your videos or your library.</p>
 
 <h2 id="what-stays-on-your-device">What stays on your device</h2>
@@ -37,6 +37,7 @@
 <ul>
   <li><strong>Cover art (MyFlix Plus).</strong> To show a poster, the app searches Microsoft Bing Images with the folder's name (for example "Breaking Bad"). Only that name is sent, over HTTPS. Bing's handling of searches is covered by the <a href="https://privacy.microsoft.com/privacystatement">Microsoft Privacy Statement</a>. The pictures found are saved on your device.</li>
   <li><strong>Online subtitles (MyFlix Plus, optional).</strong> If you choose to sign in to OpenSubtitles and search for subtitles, the app sends your OpenSubtitles username and password to OpenSubtitles to sign in, then the show or movie name, season and episode numbers, the languages you want and a fingerprint (hash) of the video file to find matching subtitles. The app keeps your OpenSubtitles username, password and session token in the device’s secure storage so it can renew your session. Signing out removes them. OpenSubtitles' handling of this is covered by its own privacy policy on <a href="https://www.opensubtitles.com">opensubtitles.com</a>.</li>
+  <li><strong>Skip times (MyFlix Plus, optional).</strong> For shows matched on TMDB, Plus asks TheIntroDB where the intro, recap and credits are: it sends the show’s TMDB or TVDB ID, the season and episode numbers and the episode’s length, plus your TheIntroDB key if you added one. No account or personal data is needed. The key is kept in the device’s secure storage; remove it in Settings, or turn skip times off for a show. See <a href="https://theintrodb.org">theintrodb.org</a>.</li>
   <li><strong>Show and movie details (optional).</strong> When you add a TMDB key in MyFlix Plus, Plus sends the key, show or movie titles or IDs, and language preferences to TMDB to look up details. The key is kept in the device’s secure storage. Both apps may request artwork from TMDB’s image servers. Remove the key in Plus settings to turn off TMDB lookups. See <a href="https://www.themoviedb.org/privacy-policy">TMDB’s privacy policy</a>.</li>
   <li><strong>Network videos (MyFlix Plus).</strong> If you add a video from a link, the app connects to the address you entered to play it. That server sees the request as it would from any player.</li>
   <li><strong>Fonts.</strong> The first time they run, the apps download a font (Bebas Neue) from Google Fonts: a plain download with no personal data. See the <a href="https://developers.google.com/fonts/faq/privacy">Google Fonts privacy FAQ</a>.</li>
@@ -82,8 +83,8 @@
 <h2 id="permissions">Permissions</h2>
 <ul>
   <li><strong>Videos / storage</strong> — to list and play the videos in the folders you add.</li>
-  <li><strong>All files access</strong> (Android, MyFlix Plus, optional) — only to save shows received from another MyFlix Plus in the folder you choose. If you don't allow it, received shows are saved to Download/MyFlix instead.</li>
-  <li><strong>Local network / internet</strong> — for the remote connection, sending shows, cover art, show details and online subtitles.</li>
+  <li><strong>All files access</strong> (Android, MyFlix Plus, optional) — only to save shows received from another MyFlix Plus in the folder you choose, and to move, rename or delete a show's files or move files into a show when you ask. If you don't allow it, received shows are saved to Download/MyFlix and files are copied instead of moved.</li>
+  <li><strong>Local network / internet</strong> — on newer Android this is "Nearby devices"; for the remote connection, sending shows, cover art, show details and online subtitles.</li>
   <li><strong>Camera</strong> (MyFlix Remote) — only to scan the pairing QR code; images are not saved or sent.</li>
   <li><strong>Notifications, foreground service, wake lock, battery optimization</strong> — to keep playback, the remote and show transfers working when the screen is off, and to show their progress.</li>
   <li><strong>Screen lock</strong> (Android, MyFlix Plus, optional) — when you turn it on, the sleep timer can lock the screen after playback pauses. It is used for nothing else and can be turned off in the system's device admin settings.</li>
@@ -94,10 +95,10 @@
 <p>The apps are not directed at children and do not knowingly collect personal information from anyone.</p>
 
 <h2 id="your-data-and-deleting-it">Your data and deleting it</h2>
-<p>Clear the app’s local data to remove its library and preferences. Sign out of supporting to remove your email and pass from the device; email us to delete your support record from our server. In MyFlix Plus, sign out of OpenSubtitles to clear its saved credentials and session, and remove the TMDB key in Settings to clear it from secure storage. Manage your OpenSubtitles account on their website.</p>
+<p>Clear the app’s local data to remove its library and preferences. Sign out of supporting to remove your email and pass from the device; email us to delete your support record from our server. In MyFlix Plus, sign out of OpenSubtitles to clear its saved credentials and session, and remove the TMDB and TheIntroDB keys in Settings to clear them from secure storage. Manage your OpenSubtitles account on their website.</p>
 
 <h2 id="security">Security</h2>
-<p>Connections to Bing, TMDB, OpenSubtitles, Google Fonts and our helper server use HTTPS. The local connection between your devices stays on your network and needs the pairing code or QR code; use the apps on networks you trust (for example your home Wi-Fi, not public Wi-Fi).</p>
+<p>Connections to Bing, TMDB, TheIntroDB, OpenSubtitles, Google Fonts and our helper server use HTTPS. The local connection between your devices stays on your network and needs the pairing code or QR code; use the apps on networks you trust (for example your home Wi-Fi, not public Wi-Fi).</p>
 
 <h2 id="changes">Changes</h2>
 <p>If this policy changes, the new version will be published at this address with a new date.</p>
