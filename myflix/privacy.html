@@ -20,15 +20,15 @@
 <main>
 <p class="muted"><a href="./">← MyFlix</a></p>
 <h1>MyFlix <span>Plus</span> &amp; MyFlix Remote</h1>
-<p class="muted">Privacy Policy · Last updated 21 December 2026</p>
-<p>This policy covers the apps MyFlix Plus and MyFlix Remote ("the apps") on Android, iOS, Windows, macOS and Linux, published by MazenX ("we"). In short: your videos and your viewing history stay on your own devices. There are no ads, no analytics and no tracking. You don't need an account; you sign in with Google only if you choose to support MyFlix. Our only server is a small helper that lets your devices find each other and keeps a record of support, and it never sees your videos or your library.</p>
+<p class="muted">Privacy Policy · Last updated 22 December 2026</p>
+<p>This policy covers the apps MyFlix Plus and MyFlix Remote ("the apps") on Android, iOS, Windows, macOS and Linux, published by MazenX ("we"). In short: your videos and your viewing history stay on your own devices. There are no ads, no analytics and no tracking. You don't need an account; you sign in with Google only if you choose to support MyFlix or back up to your own Google Drive. Our only server is a small helper that lets your devices find each other and keeps a record of support, and it never sees your videos or your library.</p>
 
 <h2 id="what-stays-on-your-device">What stays on your device</h2>
 <ul>
   <li>The folders and video files you add, and the library built from them.</li>
   <li>Playback progress, "continue watching", favorites, watched episodes and new-episode counts.</li>
   <li>Your choices per show (audio and subtitle language, subtitle size and timing, speed, where a show's intro ends) and settings such as language, theme and window size.</li>
-  <li>Backups you export: saved only to the file and place you choose.</li>
+  <li>Backups you export: saved only to the file and place you choose, or to your own Google Drive if you connect it (see Google user data).</li>
   <li>Crash and error logs: saved only on the device. They are never sent automatically; they leave the device only if you choose "Share logs" and pick where to send them.</li>
 </ul>
 
@@ -59,14 +59,15 @@
 </ul>
 
 <h2 id="google-user-data">Google user data</h2>
-<p>This section describes what MyFlix does with data it receives from Google when you choose "Sign in with Google". Signing in is optional and is used only for supporting MyFlix.</p>
+<p>This section describes what MyFlix does with data it receives from Google when you choose "Sign in with Google". Signing in is optional and is used only for supporting MyFlix and, in MyFlix Plus, for backing up to your own Google Drive. Each is asked for separately.</p>
 <ul>
-  <li><strong>Data accessed.</strong> Only your Google account's email address and whether Google has verified it (the <code>openid</code> and <code>email</code> scopes), received in a sign-in token. MyFlix does not access your name, photo, contacts, Drive, Gmail, Calendar or any other Google data.</li>
+  <li><strong>Data accessed.</strong> Only your Google account's email address and whether Google has verified it (the <code>openid</code> and <code>email</code> scopes), received in a sign-in token. If you connect Google Drive in MyFlix Plus, also a hidden folder in your Drive that belongs to MyFlix (the <code>drive.appdata</code> scope). MyFlix cannot see any other file in your Drive, and does not access your name, photo, contacts, Gmail, Calendar or any other Google data.</li>
   <li><strong>How it is used.</strong> Only to keep the support you paid for together, so your badges and colors appear on every device you sign in on. It is never used for ads, profiling, tracking, marketing emails or anything unrelated to this.</li>
+  <li><strong>Google Drive backups (MyFlix Plus, optional).</strong> The app saves a compressed copy of your library list, progress, favorites, bookmarks with their pictures, watch history, subtitle files and settings to that hidden folder, by hand or on the schedule you pick, and reads it back when you restore. It goes straight from your device to your Google Drive over HTTPS and never through our server; we cannot see it. Videos, passwords and keys are not included. On computers, the permission Google gives the app is kept in the system’s secure storage; disconnecting removes it.</li>
   <li><strong>Storage.</strong> The app keeps your email on your device, to show which account is signed in. Our server never stores it: it checks the token with Google and keeps only a one-way keyed code made from the email, which cannot be turned back into the email.</li>
   <li><strong>Sharing.</strong> Your Google user data is not sold, rented or shared with anyone. It is not transferred to third parties, except to Cloudflare, which runs our server and processes requests on our behalf.</li>
   <li><strong>Protection.</strong> Everything is sent over HTTPS. The server keeps no email addresses or names, and the key behind the codes is a secret kept on the server. On your device, the sign-in pass is kept in the system's secure storage.</li>
-  <li><strong>Retention and deletion.</strong> The email stays on your device until you sign out, which removes it. The support record on our server is kept while you might use it; email us from the account you signed in with and we will delete it within 30 days. You can also remove MyFlix's access at any time at <a href="https://myaccount.google.com/connections">myaccount.google.com/connections</a>.</li>
+  <li><strong>Retention and deletion.</strong> The email stays on your device until you sign out or disconnect Google Drive, which removes it. Drive backups stay in your Drive until newer ones replace them or you delete them in Google Drive’s settings, under Manage apps. The support record on our server is kept while you might use it; email us from the account you signed in with and we will delete it within 30 days. You can also remove MyFlix's access at any time at <a href="https://myaccount.google.com/connections">myaccount.google.com/connections</a>.</li>
   <li><strong>Limited Use.</strong> MyFlix's use of information received from Google APIs adheres to the <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data Policy</a>, including the Limited Use requirements.</li>
   <li><strong>No AI.</strong> MyFlix does not use Google user data, or any Google API, to train or run AI or machine-learning models, and it does not generate images.</li>
 </ul>
