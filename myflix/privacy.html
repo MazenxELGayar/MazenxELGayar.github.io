@@ -20,13 +20,14 @@
 <main>
 <p class="muted"><a href="./">← MyFlix</a></p>
 <h1>MyFlix <span>Plus</span> &amp; MyFlix Remote</h1>
-<p class="muted">Privacy Policy · Last updated 22 December 2026</p>
+<p class="muted">Privacy Policy · Last updated 23 December 2026</p>
 <p>This policy covers the apps MyFlix Plus and MyFlix Remote ("the apps") on Android, iOS, Windows, macOS and Linux, published by MazenX ("we"). In short: your videos and your viewing history stay on your own devices. There are no ads, no analytics and no tracking. You don't need an account; you sign in with Google only if you choose to support MyFlix or back up to your own Google Drive. Our only server is a small helper that lets your devices find each other and keeps a record of support, and it never sees your videos or your library.</p>
 
 <h2 id="what-stays-on-your-device">What stays on your device</h2>
 <ul>
   <li>The folders and video files you add, and the library built from them.</li>
   <li>Playback progress, "continue watching", favorites, watched episodes and new-episode counts.</li>
+  <li>Profiles, if you add them: each person's name, picture, optional PIN (kept scrambled, not as typed) and their own progress, favorites and ratings.</li>
   <li>Your choices per show (audio and subtitle language, subtitle size and timing, speed, where a show's intro ends) and settings such as language, theme and window size.</li>
   <li>Backups you export: saved only to the file and place you choose, or to your own Google Drive if you connect it (see Google user data).</li>
   <li>Crash and error logs: saved only on the device. They are never sent automatically; they leave the device only if you choose "Share logs" and pick where to send them.</li>
@@ -63,7 +64,7 @@
 <ul>
   <li><strong>Data accessed.</strong> Only your Google account's email address and whether Google has verified it (the <code>openid</code> and <code>email</code> scopes), received in a sign-in token. If you connect Google Drive in MyFlix Plus, also a hidden folder in your Drive that belongs to MyFlix (the <code>drive.appdata</code> scope). MyFlix cannot see any other file in your Drive, and does not access your name, photo, contacts, Gmail, Calendar or any other Google data.</li>
   <li><strong>How it is used.</strong> Only to keep the support you paid for together, so your badges and colors appear on every device you sign in on. It is never used for ads, profiling, tracking, marketing emails or anything unrelated to this.</li>
-  <li><strong>Google Drive backups (MyFlix Plus, optional).</strong> The app saves a compressed copy of your library list, progress, favorites, bookmarks with their pictures, watch history, subtitle files and settings to that hidden folder, by hand or on the schedule you pick, and reads it back when you restore. It goes straight from your device to your Google Drive over HTTPS and never through our server; we cannot see it. Videos, passwords and keys are not included. On computers, the permission Google gives the app is kept in the system’s secure storage; disconnecting removes it.</li>
+  <li><strong>Google Drive backups (MyFlix Plus, optional).</strong> The app saves a compressed copy of your library list, progress, favorites, bookmarks with their pictures, watch history, subtitle files and settings to that hidden folder, by hand or on the schedule you pick, and reads it back when you restore. It goes straight from your device to your Google Drive over HTTPS and never through our server; we cannot see it. Videos, passwords and keys are not included. On computers, the permission Google gives the app is kept in the system’s secure storage; disconnecting removes it. If you use profiles, the owner's backup holds everyone's profiles (names, pictures, scrambled PINs) and progress; anyone else who connects their own Drive saves only their own. On Android, a scheduled backup can also run while the app is closed.</li>
   <li><strong>Storage.</strong> The app keeps your email on your device, to show which account is signed in. Our server never stores it: it checks the token with Google and keeps only a one-way keyed code made from the email, which cannot be turned back into the email.</li>
   <li><strong>Sharing.</strong> Your Google user data is not sold, rented or shared with anyone. It is not transferred to third parties, except to Cloudflare, which runs our server and processes requests on our behalf.</li>
   <li><strong>Protection.</strong> Everything is sent over HTTPS. The server keeps no email addresses or names, and the key behind the codes is a secret kept on the server. On your device, the sign-in pass is kept in the system's secure storage.</li>
@@ -78,6 +79,9 @@
   <li><strong>MyFlix Remote ↔ MyFlix Plus.</strong> Commands, your library list and progress, posters, what's playing, and — if you use them — the video or its sound for "Watch here", "Listen here", mirroring and watching together. The remote also shares its device name and model so MyFlix Plus can list it. The touchpad and keyboard move the computer's mouse and type the text you send into whatever is focused on the computer.</li>
   <li><strong>Pairing.</strong> A random 6-digit code shown by MyFlix Plus, valid for 10 minutes, or a QR code. The connection details are kept in the phone's secure storage. Any app on your network can see that a MyFlix Plus computer is there, but it cannot connect without the code or QR code.</li>
   <li><strong>Connecting from another network (optional).</strong> When your phone and computer aren't on the same network, they meet through our helper server: each app connects to it and they exchange connection details. Those details are encrypted with a key only your devices hold (from the QR code or the part of a link after "#"), so the server can't read them, and it keeps nothing once you disconnect. Video, your library and commands never pass through it; after meeting, the devices connect to each other directly. Like any server, it sees your device's internet address while connected.</li>
+  <li><strong>Finding a direct path.</strong> To connect directly across networks, the devices ask public servers of Cloudflare and Google (stun.cloudflare.com and stun.l.google.com) for their own internet address. Those servers see that address and nothing about you or your videos.</li>
+  <li><strong>Watching with friends (MyFlix Plus, optional).</strong> When you create an invite link, up to 4 people who open it can watch what you are playing, in sync, and pause or seek. The video goes straight from your device to theirs, encrypted, and not through our server; like any direct connection, the devices see each other's internet address. Friends can't see your library, profiles or settings. The link stops working after 6 hours, or as soon as you end the invite or close MyFlix Plus. Share it only with people you trust.</li>
+  <li><strong>Playing on a TV (optional).</strong> When you choose a TV or Chromecast on your network, your device sends it the video, its title and subtitles. What the TV does with them is covered by its maker's policy.</li>
   <li><strong>Sending shows to another MyFlix Plus.</strong> The files of the shows you choose (videos, subtitles, covers), their progress, favorites and watched episodes are copied to the other device. Nothing is copied unless the person on the receiving device accepts and chooses a folder.</li>
 </ul>
 
@@ -87,7 +91,7 @@
   <li><strong>All files access</strong> (Android, MyFlix Plus, optional) — only to save shows received from another MyFlix Plus in the folder you choose, and to move, rename or delete a show's files or move files into a show when you ask. If you don't allow it, received shows are saved to Download/MyFlix and files are copied instead of moved.</li>
   <li><strong>Local network / internet</strong> — on newer Android this is "Nearby devices"; for the remote connection, sending shows, cover art, show details and online subtitles.</li>
   <li><strong>Camera</strong> (MyFlix Remote) — only to scan the pairing QR code; images are not saved or sent.</li>
-  <li><strong>Notifications, foreground service, wake lock, battery optimization</strong> — to keep playback, the remote and show transfers working when the screen is off, and to show their progress.</li>
+  <li><strong>Notifications, foreground service, wake lock, battery optimization</strong> — to keep playback, the remote, show transfers and Google Drive backups working when the screen is off, and to show their progress.</li>
   <li><strong>Screen lock</strong> (Android, MyFlix Plus, optional) — when you turn it on, the sleep timer can lock the screen after playback pauses. It is used for nothing else and can be turned off in the system's device admin settings.</li>
   <li><strong>Accessibility / input control</strong> (macOS and other computers, MyFlix Plus) — only so the remote's touchpad and keyboard can move the mouse and type.</li>
 </ul>
@@ -99,7 +103,7 @@
 <p>Clear the app’s local data to remove its library and preferences. Sign out of supporting to remove your email and pass from the device; email us to delete your support record from our server. In MyFlix Plus, sign out of OpenSubtitles to clear its saved credentials and session, and remove the TMDB and TheIntroDB keys in Settings to clear them from secure storage. Manage your OpenSubtitles account on their website.</p>
 
 <h2 id="security">Security</h2>
-<p>Connections to Bing, TMDB, TheIntroDB, OpenSubtitles, Google Fonts and our helper server use HTTPS. The local connection between your devices stays on your network and needs the pairing code or QR code; use the apps on networks you trust (for example your home Wi-Fi, not public Wi-Fi).</p>
+<p>Connections to Bing, TMDB, TheIntroDB, OpenSubtitles, Google Fonts and our helper server use HTTPS. Connections across networks are encrypted between the devices. The connection between devices on the same network stays on that network and needs the pairing code or QR code; use the apps on networks you trust (for example your home Wi-Fi, not public Wi-Fi).</p>
 
 <h2 id="changes">Changes</h2>
 <p>If this policy changes, the new version will be published at this address with a new date.</p>
