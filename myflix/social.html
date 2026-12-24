@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MyFlix Social: the uploader for MyFlix's own channel</title>
+<meta name="description" content="A private tool that uploads MyFlix's own short videos to MyFlix's own YouTube channel. What it does, its privacy policy and its terms.">
+<link rel="icon" href="icon.png">
+<link rel="canonical" href="https://mazenxelgayar.github.io/myflix/social.html">
+<style>
+  :root { color-scheme: light dark; --fg: #1b1b1f; --muted: #5d5d66; --bg: #ffffff; --card: #f4f4f6; --accent: #b11226; }
+  @media (prefers-color-scheme: dark) { :root { --fg: #ececf1; --muted: #a2a2ad; --bg: #0c0c0f; --accent: #d43a4f; --card: #17171c; } }
+  body { margin: 0; background: var(--bg); color: var(--fg); font: 16px/1.6 -apple-system, "Segoe UI", Roboto, "Noto Sans", Arial, sans-serif; }
+  main { max-width: 760px; margin: 0 auto; padding: 40px 16px 64px; }
+  header { display: flex; align-items: center; gap: 16px; }
+  header img { width: 72px; height: 72px; }
+  h1 { font-size: 34px; margin: 0; } h1 span { color: var(--accent); }
+  h2 { font-size: 20px; margin: 36px 0 8px; }
+  .lead { font-size: 18px; margin: 20px 0 8px; }
+  .muted { color: var(--muted); }
+  .apps { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; margin-top: 12px; }
+  .card { background: var(--card); border-radius: 14px; padding: 16px 18px; }
+  .card h3 { margin: 0 0 6px; font-size: 18px; }
+  .card p { margin: 0 0 10px; }
+  a { color: var(--accent); }
+  ul { padding-left: 20px; }
+  nav.legal { display: flex; flex-wrap: wrap; gap: 8px 18px; margin-top: 8px; font-weight: 600; }
+  footer { margin-top: 44px; border-top: 1px solid var(--card); padding-top: 16px; }
+</style>
+</head>
+<body>
+<main>
+<header>
+  <img src="icon.png" alt="MyFlix icon">
+  <div>
+    <h1>My<span>Flix</span> Social</h1>
+    <div class="muted">Uploads MyFlix's own videos to its own YouTube channel</div>
+  </div>
+</header>
+
+<nav class="legal" aria-label="Legal">
+  <a href="#privacy">Privacy Policy</a>
+  <a href="#terms">Terms of Use</a>
+  <a href="https://www.youtube.com/t/terms">YouTube Terms of Service</a>
+  <a href="https://policies.google.com/privacy">Google Privacy Policy</a>
+</nav>
+
+<p class="lead">MyFlix Social is a small command-line tool that Mazen EL-Gayar (MazenX), the developer of MyFlix, uses to publish short videos about MyFlix. It uses YouTube API Services to upload them to the MyFlix channel on YouTube.</p>
+<p>It has one user, its developer. It isn't offered to anyone else, has no public sign-up, and is separate from the MyFlix Plus and MyFlix Remote apps, which don't use YouTube API Services.</p>
+
+<h2>What it does on YouTube</h2>
+<ul>
+  <li>Uploads a video the developer made, with its title, description, tags and visibility.</li>
+  <li>Sets that video's cover picture, once YouTube has processed it.</li>
+  <li>Reads the name of the signed-in channel, to confirm it is the right one.</li>
+</ul>
+<p>It doesn't search, download, copy or show other people's videos, and doesn't collect statistics, comments or anything about viewers.</p>
+
+<h2 id="privacy">Privacy Policy</h2>
+<p class="muted">Last updated 25 December 2026</p>
+<p>MyFlix Social uses YouTube API Services. Google's handling of data is covered by the <a href="https://policies.google.com/privacy">Google Privacy Policy</a>.</p>
+<ul>
+  <li><b>What it accesses.</b> Only the developer's own channel, after signing in with Google: permission to upload videos (<code>youtube.upload</code>) and to read the channel's details (<code>youtube.readonly</code>).</li>
+  <li><b>What it keeps.</b> The sign-in token, on the developer's computer and, for scheduled uploads, as an encrypted secret on GitHub. It also keeps the link and time of each video it uploaded, in a private record, so nothing is uploaded twice. The channel's name is shown on screen and not saved.</li>
+  <li><b>What it shares.</b> Nothing. No data from YouTube API Services is sold, shared, used for ads, or used to train AI models.</li>
+  <li><b>Other people.</b> It collects nothing about viewers or any other person, and uses no cookies.</li>
+  <li><b>Removing access.</b> The tool's access can be removed at any time in <a href="https://myaccount.google.com/connections">Google's security settings</a>. The token then stops working, and the saved copies are deleted within 7 days. The upload record is deleted on request.</li>
+</ul>
+
+<h2 id="terms">Terms of Use</h2>
+<p>By using MyFlix Social, its user agrees to be bound by the <a href="https://www.youtube.com/t/terms">YouTube Terms of Service</a>.</p>
+<ul>
+  <li>It is used only by its developer, only on MyFlix's own channel, and only for videos MyFlix has the right to publish.</li>
+  <li>Every video follows YouTube's Community Guidelines, and is not uploaded twice.</li>
+  <li>The tool is provided as is, without warranty. It is not made or endorsed by YouTube or Google.</li>
+</ul>
+
+<footer class="muted">
+  <p>Questions: <a href="mailto:mazenxxelgayar@gmail.com">mazenxxelgayar@gmail.com</a></p>
+  <p><a href="./">MyFlix</a> · <a href="../">Made by Mazen EL-Gayar</a></p>
+</footer>
+</main>
+</body>
+</html>
