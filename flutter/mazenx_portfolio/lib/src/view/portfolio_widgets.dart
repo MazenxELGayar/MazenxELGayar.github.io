@@ -294,6 +294,8 @@ class _Btn extends StatelessWidget {
               ),
         child: Row(
           mainAxisSize: MainAxisSize.min,
+          // In a button stretched across its column.
+          mainAxisAlignment: MainAxisAlignment.center,
           children: [
             if (icon != null) ...[
               Icon(icon, size: (style.fontSize ?? 14) * 1.15, color: fg),
@@ -386,16 +388,12 @@ class _Picture extends StatelessWidget {
     this.fit = BoxFit.cover,
     this.width,
     this.height,
-    this.alignment = Alignment.center,
   });
 
   final PortfolioImage? image;
   final BoxFit fit;
   final double? width;
   final double? height;
-
-  /// Used when the image doesn't give its own `align` (older JSON).
-  final Alignment alignment;
 
   static const _package = 'mazenx_portfolio';
 
@@ -407,7 +405,7 @@ class _Picture extends StatelessWidget {
     final theme = scope.theme;
     final dark = theme.isDark;
     final path = img.pathFor(dark: dark);
-    final alignment = PortfolioImage.alignmentOf(img.align) ?? this.alignment;
+    final alignment = PortfolioImage.alignmentOf(img.align) ?? Alignment.center;
     final asset = 'assets/images/${PortfolioImage.bundledName(path)}';
     final url = scope.config.networkImages && !path.endsWith('.svg')
         ? scope.data.url(path)

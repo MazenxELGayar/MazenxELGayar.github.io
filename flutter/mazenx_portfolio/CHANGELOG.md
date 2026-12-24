@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+- The hero on a phone is tidy: the main buttons full width, the email and phone in one card, and
+  the links two by two.
+- A project's label sits above its picture instead of over it, so logos show whole.
+- The education photo shows whole, not cropped.
+- Support tiers: each can have its own icon (`PortfolioTierOffer.icon`), beside its name, on a
+  smaller card without the empty space.
 - A tier's price and its period shrink to fit the card instead of being cut off with "…".
 - `PortfolioStoreSupport` (optional): tips and a monthly membership through an app's store
   billing, for its `supportBuilder`. Sign-in card, where the person stands, a one-time / monthly

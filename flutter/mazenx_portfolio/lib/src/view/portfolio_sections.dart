@@ -119,18 +119,40 @@ class _PhoneHero extends StatelessWidget {
     final title = scope.tr(data.heroTitle).split('\n');
     final photo = context.s(150);
     Widget centred(Widget child) => Align(child: child);
-    final pills = <Widget>[
-      for (final (i, a) in data.heroActions.indexed)
-        _Btn(
-          label: _ltr(context.tr(a.text)),
-          kind: i == 0
-              ? PortfolioButtonKind.filled
-              : PortfolioButtonKind.outlined,
-          iconName: a.icon,
-          onPressed: () => scope.open(a.url),
-        ),
+    // The main actions full width, the email and phone in one card, then the
+    // links two by two, all on the same edges.
+    Widget wide(Widget child) => SizedBox(width: double.infinity, child: child);
+    bool reaches(PortfolioLink a) =>
+        a.url.startsWith('mailto:') || a.url.startsWith('tel:');
+    final gap = context.s(10);
+    final contacts = data.heroActions.where(reaches).toList();
+    final links = [
       for (final l in data.heroLinks)
-        _Btn.link(context, l, kind: PortfolioButtonKind.outlined),
+        wide(_Btn.link(context, l, kind: PortfolioButtonKind.outlined)),
+    ];
+    final actions = <Widget>[
+      for (final (i, a) in data.heroActions.where((a) => !reaches(a)).indexed)
+        wide(
+          _Btn(
+            label: _ltr(context.tr(a.text)),
+            kind: i == 0
+                ? PortfolioButtonKind.filled
+                : PortfolioButtonKind.outlined,
+            iconName: a.icon,
+            onPressed: () => scope.open(a.url),
+          ),
+        ),
+      if (contacts.isNotEmpty) _ContactRows(contacts),
+      for (var i = 0; i < links.length; i += 2)
+        i + 1 == links.length
+            ? links[i]
+            : Row(
+                children: [
+                  Expanded(child: links[i]),
+                  SizedBox(width: gap),
+                  Expanded(child: links[i + 1]),
+                ],
+              ),
     ];
     return _Contained(
       vertical: context.s(28),
@@ -196,11 +218,16 @@ class _PhoneHero extends StatelessWidget {
             style: theme.style(PortfolioTextRole.date),
           ),
           SizedBox(height: context.s(20)),
-          Wrap(
-            alignment: WrapAlignment.center,
-            spacing: context.s(10),
-            runSpacing: context.s(10),
-            children: pills,
+          ConstrainedBox(
+            constraints: BoxConstraints(maxWidth: context.s(420)),
+            child: Column(
+              children: [
+                for (final (i, action) in actions.indexed) ...[
+                  if (i > 0) SizedBox(height: gap),
+                  action,
+                ],
+              ],
+            ),
           ),
           if (data.intro.isNotEmpty) ...[
             SizedBox(height: context.s(22)),
@@ -209,6 +236,58 @@ class _PhoneHero extends StatelessWidget {
               spacing: context.s(8),
               runSpacing: context.s(8),
               children: [for (final t in data.intro) _Chip(context.tr(t))],
+            ),
+          ],
+        ],
+      ),
+    );
+  }
+}
+
+/// The email and phone, a row each in one card.
+class _ContactRows extends StatelessWidget {
+  const _ContactRows(this.links);
+
+  final List<PortfolioLink> links;
+
+  @override
+  Widget build(BuildContext context) {
+    final scope = context.scope;
+    final theme = scope.theme;
+    return _Card(
+      padding: EdgeInsets.symmetric(vertical: context.s(4)),
+      child: Column(
+        children: [
+          for (final (i, link) in links.indexed) ...[
+            if (i > 0) Divider(height: 1, color: theme.cardBorder),
+            _Pressable(
+              onTap: () => scope.open(link.url),
+              radius: BorderRadius.circular(theme.cardRadius),
+              child: Padding(
+                padding: EdgeInsets.symmetric(
+                  horizontal: context.s(16),
+                  vertical: context.s(12),
+                ),
+                child: Row(
+                  children: [
+                    Icon(
+                      theme.icon(link.icon),
+                      size: context.s(18),
+                      color: theme.accent,
+                    ),
+                    SizedBox(width: context.s(12)),
+                    Expanded(
+                      child: Text(
+                        _ltr(context.tr(link.text)),
+                        style: theme.style(
+                          PortfolioTextRole.button,
+                          color: theme.text,
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
             ),
           ],
         ],
@@ -622,57 +701,40 @@ class _ProjectVisual extends StatelessWidget {
         ],
       ),
     );
-    return AspectRatio(
-      aspectRatio: p.cover ? 16 / 9 : 2.1,
-      child: Stack(
-        fit: StackFit.expand,
-        children: [
-          if (p.cover)
-            _Picture(p.image)
-          else
-            DecoratedBox(
-              decoration: backdrop,
-              child: DecoratedBox(
-                decoration: glow,
-                child: Padding(
-                  padding: EdgeInsets.fromLTRB(
-                    context.s(40),
-                    context.s(44),
-                    context.s(40),
-                    context.s(20),
-                  ),
-                  child: _Picture(p.image, fit: BoxFit.contain),
+    final picture = AspectRatio(
+      aspectRatio: p.cover ? 16 / 9 : 2.4,
+      child: p.cover
+          ? _Picture(p.image)
+          : Padding(
+              padding: EdgeInsets.symmetric(
+                horizontal: context.s(40),
+                vertical: context.s(20),
+              ),
+              child: _Picture(p.image, fit: BoxFit.contain),
+            ),
+    );
+    // The label has its own strip: over the picture it covered the logo.
+    return DecoratedBox(
+      decoration: backdrop,
+      child: DecoratedBox(
+        decoration: glow,
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            if (label != null)
+              Padding(
+                padding: EdgeInsets.symmetric(
+                  horizontal: context.s(18),
+                  vertical: context.s(12),
+                ),
+                child: Text(
+                  label,
+                  style: theme.style(PortfolioTextRole.cardSubtitle),
                 ),
               ),
-            ),
-          if (label != null)
-            PositionedDirectional(
-              top: context.s(12),
-              start: context.s(12),
-              end: context.s(12),
-              child: Align(
-                alignment: AlignmentDirectional.topStart,
-                child: Container(
-                  padding: EdgeInsets.symmetric(
-                    horizontal: context.s(9),
-                    vertical: context.s(6),
-                  ),
-                  decoration: BoxDecoration(
-                    color: const Color(0xCC0F0F12),
-                    borderRadius: BorderRadius.circular(context.s(5)),
-                    border: Border.all(color: const Color(0x40FFFFFF)),
-                  ),
-                  child: Text(
-                    label,
-                    style: theme.style(
-                      PortfolioTextRole.cardSubtitle,
-                      color: const Color(0xFFFFFFFF),
-                    ),
-                  ),
-                ),
-              ),
-            ),
-        ],
+            picture,
+          ],
+        ),
       ),
     );
   }
@@ -1179,9 +1241,11 @@ class _Education extends StatelessWidget {
     );
     final photo = ClipRRect(
       borderRadius: BorderRadius.circular(theme.cardRadius),
-      child: AspectRatio(
-        aspectRatio: scope.wide ? 0.82 : 4 / 3,
-        child: _Picture(data.educationPhoto, alignment: Alignment.topCenter),
+      // Its own shape: the whole photo, nothing cropped.
+      child: _Picture(
+        data.educationPhoto,
+        width: double.infinity,
+        fit: BoxFit.fitWidth,
       ),
     );
     return _Contained(

@@ -390,7 +390,7 @@ class _Offers extends StatelessWidget {
       padding: EdgeInsets.zero,
       gridDelegate: SliverGridDelegateWithMaxCrossAxisExtent(
         maxCrossAxisExtent: context.s(220),
-        mainAxisExtent: context.s(104),
+        mainAxisExtent: context.s(78),
         crossAxisSpacing: context.s(10),
         mainAxisSpacing: context.s(10),
       ),
@@ -402,7 +402,7 @@ class _Offers extends StatelessWidget {
   }
 }
 
-/// One tier: its name over its price, each on one line.
+/// One tier: its icon and name over its price, each on one line.
 class _TierTile extends StatefulWidget {
   const _TierTile({
     required this.offer,
@@ -460,83 +460,90 @@ class _TierTileState extends State<_TierTile> {
             Row(
               children: [
                 Icon(
-                  widget.monthly
-                      ? Icons.event_seat_rounded
-                      : Icons.local_cafe_rounded,
+                  o.icon ??
+                      (widget.monthly
+                          ? Icons.event_seat_rounded
+                          : Icons.local_cafe_rounded),
                   size: context.s(18),
                   color: theme.accent,
                 ),
                 SizedBox(width: context.s(8)),
+                // Shrunk to fit, so a long name ("Executive Producer") is
+                // whole beside its icon.
                 Expanded(
-                  child: Row(
-                    mainAxisAlignment: MainAxisAlignment.end,
-                    children: [
-                      if (_busy)
-                        SizedBox.square(
-                          dimension: context.s(16),
-                          child: CircularProgressIndicator(
-                            strokeWidth: 2,
-                            color: theme.accent,
-                          ),
-                        )
-                      else if (o.current) ...[
-                        Icon(
-                          Icons.check_circle_rounded,
-                          size: context.s(16),
-                          color: theme.accent,
-                        ),
-                        SizedBox(width: context.s(4)),
-                        Flexible(
-                          child: Text(
-                            widget.labels.yourPlan,
-                            maxLines: 1,
-                            overflow: TextOverflow.ellipsis,
-                            style: theme.style(
-                              PortfolioTextRole.caption,
-                              color: theme.accent,
-                            ),
-                          ),
-                        ),
-                      ],
-                    ],
+                  child: FittedBox(
+                    fit: BoxFit.scaleDown,
+                    alignment: AlignmentDirectional.centerStart,
+                    child: Text(
+                      o.name,
+                      maxLines: 1,
+                      softWrap: false,
+                      style: theme.style(
+                        PortfolioTextRole.cardSubtitle,
+                        color: theme.text,
+                      ),
+                    ),
                   ),
                 ),
+                if (_busy) ...[
+                  SizedBox(width: context.s(6)),
+                  SizedBox.square(
+                    dimension: context.s(16),
+                    child: CircularProgressIndicator(
+                      strokeWidth: 2,
+                      color: theme.accent,
+                    ),
+                  ),
+                ] else if (o.current) ...[
+                  SizedBox(width: context.s(6)),
+                  Icon(
+                    Icons.check_circle_rounded,
+                    size: context.s(16),
+                    color: theme.accent,
+                  ),
+                ],
               ],
             ),
-            Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
+            Row(
               children: [
-                Text(
-                  o.name,
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: theme.style(PortfolioTextRole.cardSubtitle),
-                ),
                 // The whole price and its period, shrunk to fit the tile
                 // when the store's price is long ("EGP 1,250.00 / month"):
                 // never cut off.
-                FittedBox(
-                  fit: BoxFit.scaleDown,
-                  alignment: AlignmentDirectional.centerStart,
-                  child: Text.rich(
-                    TextSpan(
-                      text: o.price,
-                      style: theme.style(
-                        PortfolioTextRole.cardTitle,
-                        color: theme.accent,
+                Expanded(
+                  child: FittedBox(
+                    fit: BoxFit.scaleDown,
+                    alignment: AlignmentDirectional.centerStart,
+                    child: Text.rich(
+                      TextSpan(
+                        text: o.price,
+                        style: theme.style(
+                          PortfolioTextRole.cardTitle,
+                          color: theme.accent,
+                        ),
+                        children: [
+                          if (o.period case final period?)
+                            TextSpan(
+                              text: ' $period',
+                              style: theme.style(PortfolioTextRole.caption),
+                            ),
+                        ],
                       ),
-                      children: [
-                        if (o.period case final period?)
-                          TextSpan(
-                            text: ' $period',
-                            style: theme.style(PortfolioTextRole.caption),
-                          ),
-                      ],
+                      maxLines: 1,
+                      softWrap: false,
                     ),
-                    maxLines: 1,
-                    softWrap: false,
                   ),
                 ),
+                if (o.current) ...[
+                  SizedBox(width: context.s(6)),
+                  Text(
+                    widget.labels.yourPlan,
+                    maxLines: 1,
+                    style: theme.style(
+                      PortfolioTextRole.caption,
+                      color: theme.accent,
+                    ),
+                  ),
+                ],
               ],
             ),
           ],

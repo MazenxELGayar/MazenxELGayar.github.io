@@ -1,4 +1,4 @@
-import 'package:flutter/foundation.dart';
+import 'package:flutter/widgets.dart';
 
 /// A tier the store sells, as [PortfolioStoreSupport] shows it.
 @immutable
@@ -7,6 +7,7 @@ class PortfolioTierOffer {
     required this.name,
     required this.price,
     this.period,
+    this.icon,
     this.onBuy,
     this.current = false,
   });
@@ -20,6 +21,9 @@ class PortfolioTierOffer {
   /// How often it's paid, when it repeats ("a month"), in smaller text after
   /// the price.
   final String? period;
+
+  /// The tier's own icon. Null: a cup, or a seat for a membership.
+  final IconData? icon;
 
   /// Starts the purchase. Null for a tier that can't be bought now (the
   /// running plan).
