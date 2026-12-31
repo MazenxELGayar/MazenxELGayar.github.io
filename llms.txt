@@ -28,7 +28,7 @@
 - **Penguin** — Saudi online-learning platform: Penguin (students and parents) and Penguin Staff (teachers and supervisors) Flutter apps built on one shared package. Courses, Zoom-style live video classes, homework, AI practice, QR parent linking, real-time chat. Runs on every platform: Android, iOS, web, macOS, and Windows. [Website](https://penguin.com.sa/)
 
 ### Developer Tooling
-- **Flutter packages on pub.dev**: [PayPal Checkout](https://pub.dev/packages/flutter_paypal_payment_checkout_v2) · [i18n Translator](https://pub.dev/packages/flutter_i18n_translator) · [asset_to_dart](https://pub.dev/packages/asset_to_dart) · [MazenX pub.dev profile](https://pub.dev/publishers/mazenx.dev/packages)
+- **Flutter packages on pub.dev**: [PayPal Checkout](https://pub.dev/packages/flutter_paypal_payment_checkout_v2) · [i18n Translator](https://pub.dev/packages/flutter_i18n_translator) · [asset_to_dart](https://pub.dev/packages/asset_to_dart) · [MazenX pub.dev profile](https://pub.dev/packages/flutter_paypal_payment_checkout_v2)
 
 ### Games (MazenX Studio)
 - **Crazy Kix** — Action platformer: drones, lasers, cannons. [Microsoft Store](https://apps.microsoft.com/detail/9nst3zj3r8d7) · [Google Play](https://play.google.com/store/apps/details?id=com.mazenx.crazykix) · [GitHub](https://github.com/MazenxELGayar/Jetpack)
@@ -36,7 +36,7 @@
 - **Gambling Addiction** — Blueprint arena game with randomized magic-ball effects. [GitHub](https://github.com/MazenxELGayar/gambling-addiction)
 
 ### Personal & Graduation Projects
-- **MyFlix Plus + Remote** — Personal streaming service for your own videos on Windows, macOS, Linux, Android, Android TV and iOS, with a phone remote (pairing by QR or code, screen mirroring and video broadcast to phones, the phone as a speaker, synced group watching, home-screen widgets) and CI/CD releases to the Microsoft Store and Google Play. [Windows](https://apps.microsoft.com/detail/9p61pw36ppqw) · [Android](https://play.google.com/apps/testing/com.mazenx.myflix_plus) · [Android Remote](https://play.google.com/store/apps/details?id=com.mazenx.myflix_remote)
+- **MyFlix Plus + Remote** — Personal streaming service for your own videos on Windows, macOS, Linux, Android, Android TV and iOS, with a phone remote (pairing by QR or code, screen mirroring and video broadcast to phones, the phone as a speaker, synced group watching, home-screen widgets) and CI/CD releases to the Microsoft Store and Google Play. [Windows](https://apps.microsoft.com/detail/9p61pw36ppqw) · [Android](https://play.google.com/apps/testing/com.mazenx.myflix_plus) · [Android Remote](https://play.google.com/store/apps/details?id=com.mazenx.myflix_remote) · [Windows Remote](https://apps.microsoft.com/detail/9njkq98tspd4) · [Website](https://myflixplus.github.io/)
 - **Samsarly** — Graduation project: Flutter real-estate marketplace with map discovery, AI price estimation, token economy, and 6-language localization. [Graduation Book](https://drive.google.com/drive/folders/1Np1pWll0sJov6dVZNhjZiWiKsYhw4dZK)
 
 ## Education and recognition
@@ -73,7 +73,7 @@ App localization experience includes Arabic, English, French, Spanish, German, a
 - **LinkedIn**: https://www.linkedin.com/in/mazen-el-gayar-995949218/
 - **GitHub**: https://github.com/MazenxELGayar/
 - **MazenX Studio**: https://www.linkedin.com/company/144794199
-- **pub.dev packages**: https://pub.dev/publishers/mazenx.dev/packages
+- **pub.dev packages**: https://pub.dev/packages/flutter_paypal_payment_checkout_v2
 
 ## Portfolio pages
 

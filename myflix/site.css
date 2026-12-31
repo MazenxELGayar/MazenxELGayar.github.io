@@ -1,0 +1,87 @@
+/* The MyFlix page (index.html). Same colors and fonts as the apps' dark look. */
+:root { color-scheme: dark; --bg: #0f0f12; --panel: #1a1a1f; --line: #33333b; --ink: #fff; --soft: #c3c3ca; --red: #b11226; --deep: #4a0a14; --link: #ff8c9b; }
+* { box-sizing: border-box; min-width: 0; }
+html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.6 Inter, system-ui, -apple-system, "Segoe UI", sans-serif; overflow-x: clip; }
+img { display: block; max-width: 100%; height: auto; }
+.band { padding: clamp(48px, 7vw, 96px) max(20px, calc((100vw - 1200px) / 2)); }
+h1, h2, .brand { font-family: "Bebas Neue", Impact, sans-serif; font-weight: 400; line-height: 1; margin: 0; text-wrap: balance; }
+h1 { font-size: clamp(46px, 5.6vw, 76px); }
+h2 { font-size: clamp(36px, 4.2vw, 54px); }
+p { margin: 16px 0 0; max-width: 62ch; }
+p, li, dd { color: var(--soft); }
+a { color: var(--link); text-underline-offset: 3px; }
+a:focus-visible, summary:focus-visible { outline: 3px solid #fff; outline-offset: 3px; border-radius: 8px; }
+.note { font-size: 15px; }
+.skip { position: absolute; left: -999px; z-index: 9; background: #fff; color: #111; padding: 10px 16px; }
+.skip:focus { left: 8px; top: 8px; }
+
+.top { position: sticky; top: 0; z-index: 5; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-block: 12px; background: var(--bg); }
+.brand { display: inline-flex; align-items: center; gap: 10px; color: var(--ink); font-size: 30px; text-decoration: none; }
+nav { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 26px; }
+nav a:not(.btn) { color: var(--soft); text-decoration: none; padding: 10px 0; font-size: 16px; }
+nav a:not(.btn):hover { color: #fff; }
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 12px 26px; border-radius: 99px; background: var(--red); color: #fff; font-weight: 700; text-decoration: none; text-align: center; line-height: 1.25; }
+.btn:hover { background: #cf1a31; }
+.btn.small { min-height: 44px; padding: 8px 20px; font-size: 16px; }
+.btn.ghost { background: transparent; box-shadow: inset 0 0 0 2px #fff; }
+.btn.ghost:hover { background: #fff; color: #111; }
+
+.screen { width: 100%; border-radius: 14px; border: 1px solid var(--line); box-shadow: 0 24px 60px #0009; }
+.phone { border-radius: 26px; border: 5px solid #2c2c33; box-shadow: 0 20px 50px #000b; }
+
+.hero { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(32px, 4vw, 64px); align-items: center; background: linear-gradient(115deg, var(--deep), var(--bg) 72%); }
+.hero p { font-size: 18px; }
+.hero .note { font-size: 16px; }
+.actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+.stage { position: relative; padding: 0 0 11% 0; }
+.stage .phone { position: absolute; right: -8px; bottom: 0; width: 25%; border-radius: 18px; border-width: 4px; }
+
+.download { background: var(--red); }
+.download p, .download .note a { color: #fff; }
+.apps { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; margin-top: 36px; }
+.apps article { display: flex; flex-direction: column; background: var(--bg); border-radius: 20px; padding: clamp(22px, 3vw, 36px); }
+.apps h3 { margin: 18px 0 0; font-size: 26px; line-height: 1.2; }
+.apps article > p:not(.note) { margin-top: 4px; }
+.stores { list-style: none; margin: 22px 0 4px; padding: 0; display: grid; gap: 10px; }
+.stores a { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 2px 16px; padding: 15px 20px; border-radius: 14px; background: #fff; color: #111113; text-decoration: none; }
+.stores a:hover { background: #ffdfe3; }
+.stores span { font-size: 15px; color: #4b4b54; }
+
+.feature { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 8fr); gap: clamp(28px, 5vw, 72px); align-items: center; }
+.feature.flip { grid-template-columns: minmax(0, 8fr) minmax(0, 5fr); padding-top: 0; }
+.feature.flip > div { order: 2; }
+.feature ul, .google ul { margin: 20px 0 0; padding-left: 20px; }
+.feature li, .google li { margin-top: 8px; }
+.feature li::marker { color: #e8364c; }
+
+.pocket { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(28px, 5vw, 72px); align-items: center; background: linear-gradient(245deg, var(--deep), #1d0a0f 80%); }
+.phones { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(10px, 2vw, 24px); }
+
+.built dl { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 32px 40px; margin: 40px 0 0; }
+.built dl div { grid-column: span 2; }
+.built dl div:nth-child(n+4) { grid-column: span 3; }
+.built dt { font-weight: 700; font-size: 20px; }
+.built dd { margin: 6px 0 0; }
+
+.questions, .google { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 24px 56px; background: var(--panel); }
+.google { background: var(--bg); }
+.google p:first-child { margin-top: 0; }
+details { border-bottom: 1px solid var(--line); }
+summary { cursor: pointer; padding: 18px 0; font-weight: 600; font-size: 18px; }
+details p { margin: 0 0 20px; }
+code { font-size: .92em; overflow-wrap: anywhere; }
+footer { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 32px; background: #08080a; padding-block: 32px !important; }
+footer p { margin: 0; }
+
+@media (max-width: 860px) {
+  .hero, .feature, .feature.flip, .pocket, .questions, .google, .apps { grid-template-columns: minmax(0, 1fr); }
+  .feature.flip > div { order: 0; }
+  .built dl div, .built dl div:nth-child(n+4) { grid-column: span 6; }
+}
+@media (max-width: 600px) {
+  .top nav a:not(.btn) { display: none; }
+  .actions .btn { width: 100%; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+.brand img { transform: scale(1.7); margin-right: 4px; }

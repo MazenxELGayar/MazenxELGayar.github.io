@@ -70,9 +70,11 @@ LINKS = {
     "flexonexus": ("FlexoNexus", "https://www.linkedin.com/company/flexonexus"),
     "rasid": ("RASID", "https://rasid.com.eg"),
     "rasid_google_play": ("RASID Google Play", "https://play.google.com/store/apps/developer?id=Rasid+L.L.C&hl=en"),
+    "myflix_site": ("MyFlix website", "https://mazenxelgayar.github.io/myflix/"),
     "myflix_windows": ("MyFlix Plus Windows", "https://apps.microsoft.com/detail/9p61pw36ppqw"),
     "myflix_plus_android": ("MyFlix Plus Android", "https://play.google.com/apps/testing/com.mazenx.myflix_plus"),
-    "myflix_remote": ("MyFlix Remote", "https://play.google.com/store/apps/details?id=com.mazenx.myflix_remote"),
+    "myflix_remote": ("MyFlix Remote Android", "https://play.google.com/store/apps/details?id=com.mazenx.myflix_remote"),
+    "myflix_remote_windows": ("MyFlix Remote Windows", "https://apps.microsoft.com/detail/9njkq98tspd4"),
     "samsarly": ("Samsarly project", "https://drive.google.com/drive/folders/1vXvlVPVPDqettWt_7VDlilIxYMwcqb-j?usp=sharing"),
     "bsc": ("BSc certificate", "https://drive.google.com/file/d/1AxyaEUN3p8mVAFbysw71h2R3P54kZodg/view?usp=drive_link"),
     "transcript": ("Transcript", "https://drive.google.com/drive/folders/1G2ebxA9ZLFZMTs11qvQE98O3z7seSj4E?usp=drive_link"),
@@ -172,7 +174,7 @@ SOFTWARE_PROJECTS_SHORT = [
     "MazenX Unreal Engine games — Crazy Kix, The Bone Runner, and Gambling Addiction.",
 ]
 SOFTWARE_EXTRA_PROJECTS = [
-    "MyFlix Plus and MyFlix Remote — Personal streaming service for your own videos on Windows, macOS, Linux, Android, Android TV and iOS, built solo in Flutter: mpv-based player, streaming-style library with online subtitles and artwork search, LAN pairing by QR or code, screen mirroring and video broadcast to phones, the phone as an audio output, synchronized group watching, Android home-screen widgets, and CI/CD pipelines that release the Windows app to the Microsoft Store and the Android apps to Google Play from a git tag.",
+    "MyFlix Plus and MyFlix Remote — Personal streaming service for your own videos on Windows, macOS, Linux, Android, Android TV and iOS, built solo in Flutter: mpv-based player, streaming-style library with online subtitles and artwork search, pairing by QR or code, WebSocket control on the local network and encrypted WebRTC connections across networks through a Cloudflare Worker (TypeScript), casting to TVs, synchronized watching with friends, party games, 29 languages, and automated releases to the Microsoft Store and Google Play.",
     "Samsarly — Real-estate marketplace with map-based property search and AI-assisted price estimation.",
 ]
 
@@ -217,7 +219,7 @@ GENERAL_PROJECTS = [
     "MazenX Games — Crazy Kix, The Bone Runner, Gambling Addiction; Unreal Engine, C++, and Blueprints.",
 ]
 GENERAL_EXTRA_PROJECTS = [
-    "MyFlix Plus and MyFlix Remote — Personal streaming service for your own videos on desktop, Android, Android TV and iOS, with a phone remote, screen mirroring and video broadcast to phones, the phone as a speaker, and synchronized group watching; built solo in Flutter with CI/CD to the Microsoft Store and Google Play.",
+    "MyFlix Plus and MyFlix Remote — Personal streaming service for your own videos on desktop, Android, Android TV and iOS, with a phone remote, casting to TVs, the phone as a speaker, party games, and watching in sync with friends on other networks; built solo in Flutter with a Cloudflare Worker, and released to the Microsoft Store and Google Play.",
     "Samsarly — Real-estate marketplace with map-based property search and AI-assisted price estimation.",
     "Open-source Flutter packages — Published PayPal checkout integration and i18n translation tooling on pub.dev.",
 ]
@@ -381,7 +383,13 @@ class Resume:
     def myflix_links(self) -> None:
         self.labelled_links(
             "MyFlix links:",
-            [("myflix_windows", "Plus for Windows"), ("myflix_plus_android", "Plus for Android"), ("myflix_remote", "Remote for Android")],
+            [
+                ("myflix_site", "Website"),
+                ("myflix_windows", "Plus for Windows"),
+                ("myflix_plus_android", "Plus for Android (testing)"),
+                ("myflix_remote", "Remote for Android"),
+                ("myflix_remote_windows", "Remote for Windows"),
+            ],
         )
 
     def crazykix_source(self) -> None:

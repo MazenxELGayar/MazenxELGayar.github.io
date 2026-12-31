@@ -4,84 +4,181 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>MyFlix: your own videos as a streaming library</title>
-<meta name="description" content="MyFlix turns the video folders on your devices into your own streaming-style library, with MyFlix Plus on your computer, TV or phone and MyFlix Remote in your pocket.">
+<meta name="description" content="MyFlix turns the video folders on your devices into your own streaming-style library, with MyFlix Plus on your computer, TV or phone and MyFlix Remote in your pocket. Free, with no ads.">
+<meta name="theme-color" content="#0f0f12">
 <link rel="icon" href="icon.png">
 <link rel="canonical" href="https://mazenxelgayar.github.io/myflix/">
-<style>
-  :root { color-scheme: light dark; --fg: #1b1b1f; --muted: #5d5d66; --bg: #ffffff; --card: #f4f4f6; --accent: #b11226; }
-  @media (prefers-color-scheme: dark) { :root { --fg: #ececf1; --muted: #a2a2ad; --bg: #0c0c0f; --accent: #d43a4f; --card: #17171c; } }
-  body { margin: 0; background: var(--bg); color: var(--fg); font: 16px/1.6 -apple-system, "Segoe UI", Roboto, "Noto Sans", Arial, sans-serif; }
-  main { max-width: 760px; margin: 0 auto; padding: 40px 16px 64px; }
-  header { display: flex; align-items: center; gap: 16px; }
-  header img { width: 72px; height: 72px; }
-  h1 { font-size: 34px; margin: 0; } h1 span { color: var(--accent); }
-  h2 { font-size: 20px; margin: 36px 0 8px; }
-  .lead { font-size: 18px; margin: 20px 0 8px; }
-  .muted { color: var(--muted); }
-  .apps { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; margin-top: 12px; }
-  .card { background: var(--card); border-radius: 14px; padding: 16px 18px; }
-  .card h3 { margin: 0 0 6px; font-size: 18px; }
-  .card p { margin: 0 0 10px; }
-  a { color: var(--accent); }
-  ul { padding-left: 20px; }
-  nav.legal { display: flex; flex-wrap: wrap; gap: 8px 18px; margin-top: 8px; font-weight: 600; }
-  footer { margin-top: 44px; border-top: 1px solid var(--card); padding-top: 16px; }
-</style>
+<meta property="og:type" content="website">
+<meta property="og:title" content="MyFlix: your own videos, as your own streaming service">
+<meta property="og:description" content="Two free apps: MyFlix Plus plays and organizes your videos, MyFlix Remote controls it from your phone.">
+<meta property="og:url" content="https://mazenxelgayar.github.io/myflix/">
+<meta property="og:image" content="https://mazenxelgayar.github.io/myflix/img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="site.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+{"@type":"SoftwareApplication","name":"MyFlix Plus","applicationCategory":"MultimediaApplication","operatingSystem":"Windows","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"url":"https://mazenxelgayar.github.io/myflix/","downloadUrl":"https://apps.microsoft.com/detail/9p61pw36ppqw","author":{"@type":"Person","name":"Mazen EL-Gayar","url":"https://mazenxelgayar.github.io/"}},
+{"@type":"SoftwareApplication","name":"MyFlix Remote","applicationCategory":"MultimediaApplication","operatingSystem":"Android, Windows","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"url":"https://mazenxelgayar.github.io/myflix/","downloadUrl":"https://play.google.com/store/apps/details?id=com.mazenx.myflix_remote","author":{"@type":"Person","name":"Mazen EL-Gayar","url":"https://mazenxelgayar.github.io/"}}
+]}
+</script>
 </head>
 <body>
-<main>
-<header>
-  <img src="icon.png" alt="MyFlix icon">
-  <div>
-    <h1>My<span>Flix</span></h1>
-    <div class="muted">Your own videos, as your own streaming service</div>
-  </div>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top band">
+  <a class="brand" href="./"><img src="icon.png" alt="" width="36" height="36">MyFlix</a>
+  <nav aria-label="Main">
+    <a href="#features">Features</a>
+    <a href="#built">How it's built</a>
+    <a href="#questions">Questions</a>
+    <a class="btn small" href="#download">Download</a>
+  </nav>
 </header>
 
-<nav class="legal" aria-label="Legal">
-  <a href="privacy.html">Privacy Policy</a>
-  <a href="terms.html">Terms of Use</a>
-</nav>
-
-<p class="lead">MyFlix turns the video folders on your devices into a streaming-style library: posters, "continue watching", favorites, subtitles, and a remote in your pocket. No ads, no tracking, and no account needed to use it.</p>
-<p>MyFlix is two free apps made by Mazen EL-Gayar (MazenX). They play videos you already have; they don't provide movies or shows.</p>
-
-<div class="apps">
-  <div class="card">
-    <h3>MyFlix Plus</h3>
-    <p>The player and library, on Windows, macOS, Linux, Android phones, tablets and Android TV.</p>
-    <a href="https://apps.microsoft.com/detail/9p61pw36ppqw">Microsoft Store</a> ·
-    <a href="https://play.google.com/apps/testing/com.mazenx.myflix_plus">Google Play (testing)</a>
+<main id="main">
+<section class="hero band">
+  <div class="hero-text">
+    <h1>Your own videos, as your own streaming service</h1>
+    <p>MyFlix turns the video folders on your devices into a library with posters, seasons and "continue watching", and puts the remote in your pocket. It plays videos you already have; it doesn't provide movies or shows.</p>
+    <div class="actions">
+      <a class="btn" href="https://apps.microsoft.com/detail/9p61pw36ppqw">Get MyFlix Plus for Windows</a>
+      <a class="btn ghost" href="https://play.google.com/store/apps/details?id=com.mazenx.myflix_remote">Get the phone remote</a>
+    </div>
+    <p class="note">Free. No ads, no tracking, no account needed.</p>
   </div>
-  <div class="card">
-    <h3>MyFlix Remote</h3>
-    <p>Controls MyFlix Plus from your phone: browse your library, play, seek, type, and watch or listen on the phone.</p>
-    <a href="https://play.google.com/store/apps/details?id=com.mazenx.myflix_remote">Google Play</a>
+  <div class="stage">
+    <img class="screen" src="img/home.webp" width="1600" height="900" alt="MyFlix Plus home on a computer: a big banner, collections and a Continue watching row" fetchpriority="high">
+    <img class="phone" src="img/remote.webp" width="540" height="1080" alt="MyFlix Remote on a phone, with playback controls, brightness and volume">
   </div>
+</section>
+
+<section id="download" class="download band">
+  <h2>Download</h2>
+  <p class="intro">Start with MyFlix Plus on the device that has your videos. Add the Remote to control it from a phone.</p>
+  <div class="apps">
+    <article>
+      <img src="img/plus-icon.png" alt="" width="72" height="72">
+      <h3>MyFlix Plus</h3>
+      <p>The player and the library.</p>
+      <ul class="stores">
+        <li><a href="https://apps.microsoft.com/detail/9p61pw36ppqw"><b>Windows</b><span>Microsoft Store</span></a></li>
+        <li><a href="https://play.google.com/apps/testing/com.mazenx.myflix_plus"><b>Android phones, tablets and TV</b><span>Google Play, testers only for now</span></a></li>
+      </ul>
+      <p class="note">To join the Android test, <a href="mailto:myflixplus@gmail.com?subject=MyFlix%20Plus%20Android%20test">email us</a> the address you use on Google Play. Once you're added, the link above works. The macOS, Linux and iPhone versions aren't in a store yet.</p>
+    </article>
+    <article>
+      <img src="img/remote-icon.png" alt="" width="72" height="72">
+      <h3>MyFlix Remote</h3>
+      <p>The remote, a second screen and a speaker.</p>
+      <ul class="stores">
+        <li><a href="https://play.google.com/store/apps/details?id=com.mazenx.myflix_remote"><b>Android</b><span>Google Play</span></a></li>
+        <li><a href="https://apps.microsoft.com/detail/9njkq98tspd4"><b>Windows</b><span>Microsoft Store</span></a></li>
+      </ul>
+      <p class="note">Needs MyFlix Plus on another device. Pair once with a QR code or a 6-digit code, and it reconnects by itself.</p>
+    </article>
+  </div>
+</section>
+
+<div id="features">
+<section class="feature band">
+  <div>
+    <h2>A folder becomes a show</h2>
+    <p>Point MyFlix Plus at your movies, series or courses. Each folder gets its cover, seasons and episodes, and your place in every one is kept.</p>
+    <ul>
+      <li>Continue watching, new episodes and favorites on the home page</li>
+      <li>Stories, ratings and cast from TMDB, with your own free key</li>
+      <li>Profiles for everyone at home, with a kids' time limit and bedtime</li>
+    </ul>
+  </div>
+  <img class="screen" src="img/show.webp" width="1280" height="720" loading="lazy" alt="A show's page with its story, seasons, and Continue and Random episode buttons">
+</section>
+
+<section class="feature flip band">
+  <div>
+    <h2>A player that remembers</h2>
+    <p>It plays MKV, MP4, AVI and most other files, and keeps your subtitles, audio track and speed for each show.</p>
+    <ul>
+      <li>Skip the intro and credits, then straight on to the next episode</li>
+      <li>Find and download subtitles without leaving the video</li>
+      <li>Play on a TV with Chromecast, or directly on most LG and Samsung TVs</li>
+    </ul>
+  </div>
+  <img class="screen" src="img/player.webp" width="1280" height="720" loading="lazy" alt="The player with a Skip intro button">
+</section>
+
+<section class="pocket band">
+  <div>
+    <h2>The couch stays comfortable</h2>
+    <p>Browse the library from your phone and play on the big screen, watch on the phone itself, or send only the sound to your headphones. Friends can join from a link and watch in sync, with emojis, short texts and voices over the video.</p>
+  </div>
+  <div class="phones">
+    <img class="phone" src="img/remote-library.webp" width="540" height="1080" loading="lazy" alt="The library on the phone">
+    <img class="phone" src="img/remote-react.webp" width="540" height="1080" loading="lazy" alt="Sending an emoji reaction from the phone">
+    <img class="phone" src="img/remote-pets.webp" width="540" height="1080" loading="lazy" alt="A fox, one of the MyFlix pets, wearing a party hat">
+  </div>
+</section>
+
+<section class="feature band">
+  <div>
+    <h2>Movie night, settled</h2>
+    <p>Can't agree on what to watch? Put your shows in a popcorn bowl, and the last one left plays.</p>
+    <ul>
+      <li>Party games: Guess the movie, Act the movie, Who's the imposter? and more</li>
+      <li>One leaderboard for the computer and the phones</li>
+      <li>Pets to feed, dress and teach tricks</li>
+    </ul>
+  </div>
+  <img class="screen" src="img/popcorn.webp" width="1280" height="720" loading="lazy" alt="The What do we watch? game, with a popcorn bowl and three shows">
+</section>
 </div>
 
-<h2>What it does</h2>
-<ul>
-  <li>Every folder of movies, series or courses becomes a show with cover art, seasons and episodes.</li>
-  <li>Picks up where you left off, marks episodes watched, and shows what's new.</li>
-  <li>Subtitles, audio tracks, speed and picture settings, remembered per show.</li>
-  <li>Your phone as a remote, a second screen or a speaker; watch together in sync.</li>
-  <li>Your viewing stats, badges and app colors.</li>
-</ul>
+<section id="built" class="built band">
+  <h2>How it's built</h2>
+  <p class="intro">MyFlix is designed, written and released by one developer, <a href="https://mazenxelgayar.github.io/">Mazen EL-Gayar</a>.</p>
+  <dl>
+    <div><dt>Two Flutter apps</dt><dd>One codebase each for computers, phones, tablets and Android TV, in 29 languages including right-to-left ones.</dd></div>
+    <div><dt>Player</dt><dd>Built on mpv through media_kit, with the library and progress kept in SQLite on the device.</dd></div>
+    <div><dt>Between devices</dt><dd>WebSocket control on the home network, and encrypted WebRTC connections across networks.</dd></div>
+    <div><dt>Meeting point</dt><dd>A small Cloudflare Worker in TypeScript helps devices find each other. Video never passes through it.</dd></div>
+    <div><dt>Releases</dt><dd>Automated builds and store listings for the Microsoft Store and Google Play.</dd></div>
+  </dl>
+</section>
 
-<h2>Signing in with Google</h2>
-<p>You never need an account to use MyFlix. Signing in with Google is optional and only for supporting the apps with a tip or a Front Row membership, so the badges and colors you unlock follow you to every device.</p>
-<ul>
-  <li>MyFlix asks Google only for your email address (the <code>openid</code> and <code>email</code> scopes), and uses no other Google API.</li>
-  <li>The email is used only to keep your support together. It is never sold, shared or used for ads.</li>
-  <li>MyFlix does not use AI and never generates, edits or shares images of people. It does not use Google APIs for anything but signing in.</li>
-</ul>
-<p>See <a href="privacy.html#google-user-data">how MyFlix handles Google user data</a> in the <a href="privacy.html">Privacy Policy</a>.</p>
+<section id="questions" class="questions band">
+  <h2>Questions</h2>
+  <div>
+    <details><summary>Does MyFlix come with movies or shows?</summary><p>No. It plays the videos you already have on your devices, and links you add yourself.</p></details>
+    <details><summary>Where do my videos and history go?</summary><p>They stay on your own devices. There are no ads, analytics or tracking. The <a href="privacy.html">Privacy Policy</a> lists everything the apps send, and to whom.</p></details>
+    <details><summary>Is it really free?</summary><p>Yes. You can support it with a tip or a Front Row membership, which unlocks badges and colors. Nothing else depends on it.</p></details>
+    <details><summary>Do both devices have to be on the same Wi-Fi?</summary><p>Not always. Turn on "Reach from anywhere" in MyFlix Plus and connect the phone once at home. After that it also works from another network, like mobile data.</p></details>
+  </div>
+</section>
 
-<footer class="muted">
-  <p>Questions: <a href="mailto:myflixplus@gmail.com">myflixplus@gmail.com</a></p>
-  <p><a href="privacy.html">Privacy Policy</a> · <a href="terms.html">Terms of Use</a> · <a href="../">Made by Mazen EL-Gayar</a></p>
-</footer>
+<section id="google" class="google band">
+  <h2>Signing in with Google</h2>
+  <div>
+    <p>You never need an account to use MyFlix. Signing in with Google is optional. It is used for supporting the apps with a tip or a Front Row membership, so the badges and colors you unlock follow you to every device, and, in MyFlix Plus, for backing up to your own Google Drive. Each is asked for separately.</p>
+    <ul>
+      <li>For support, MyFlix asks Google only for your email address (the <code>openid</code> and <code>email</code> scopes). It is used only to keep your support together.</li>
+      <li>If you connect Google Drive, MyFlix can open only its own hidden folder there (the <code>drive.appdata</code> scope), and none of your other files.</li>
+      <li>Your Google data is never sold or used for ads. MyFlix does not use it, or any Google API, for AI.</li>
+    </ul>
+    <p>See <a href="privacy.html#google-user-data">how MyFlix handles Google user data</a> in the <a href="privacy.html">Privacy Policy</a>.</p>
+  </div>
+</section>
 </main>
+
+<footer class="band">
+  <a class="brand" href="./"><img src="icon.png" alt="" width="36" height="36">MyFlix</a>
+  <p>Made by <a href="https://mazenxelgayar.github.io/">Mazen EL-Gayar</a> (MazenX)</p>
+  <nav aria-label="Footer">
+    <a href="privacy.html">Privacy Policy</a>
+    <a href="terms.html">Terms of Use</a>
+    <a href="mailto:myflixplus@gmail.com">myflixplus@gmail.com</a>
+  </nav>
+</footer>
 </body>
 </html>
