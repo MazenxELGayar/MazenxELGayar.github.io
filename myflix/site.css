@@ -160,6 +160,12 @@ nav a:not(.btn):hover { color: var(--ink); }
 #player::backdrop { background: #000d; }
 #player div { aspect-ratio: 9 / 16; }
 #player.wide div { aspect-ratio: 16 / 9; }
+#player p { display: grid; place-content: center; min-height: 3.9em; margin: 12px 0 0; color: #fff; font-size: 20px; font-weight: 600; line-height: 1.3; text-align: center; text-wrap: balance; }
+:lang(ko) #player p { word-break: keep-all; }
+:lang(ja) #player p { word-break: auto-phrase; }
+#player p[hidden] { display: none; }
+#player:has(p:not([hidden])) { width: min(420px, 92vw, 42dvh); }
+#player.wide:has(p:not([hidden])) { width: min(1100px, 94vw, 120dvh); }
 #player iframe { width: 100%; height: 100%; border: 0; border-radius: 14px; background: #000; }
 #player button { display: block; margin: 0 0 10px auto; width: 44px; height: 44px; border: 0; border-radius: 50%; background: #fff; color: #111; font-size: 18px; cursor: pointer; }
 

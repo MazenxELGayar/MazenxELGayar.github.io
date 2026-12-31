@@ -83,12 +83,41 @@
     }));
 
     // Videos open here; YouTube is only contacted once somebody presses play.
-    const player = document.getElementById('player'), frame = player.querySelector('div');
+    const player = document.getElementById('player'), frame = player.querySelector('div'), line = player.querySelector('p');
+    // The videos speak Arabic and English. In every other language the page writes the words under them, in time with the player.
+    const spoken = ['ar', 'en'].includes(document.documentElement.lang);
+    const captions = spoken ? null : () => (captions.ready ??= fetch('captions.json').then((r) => (r.ok ? r.json() : {})).catch(() => ({})));
+    let stop = () => {};
+    const subtitle = async (video, id) => {
+      stop();
+      const lines = captions && (await captions())[id];
+      line.hidden = !lines;
+      if (!lines || !video.isConnected) return;
+      const from = new URL(video.src).origin;
+      let time = 0, heard = 0, playing = false;
+      const hear = (e) => {
+        if (e.source !== video.contentWindow || e.origin !== from) return;
+        let info;
+        try { ({info} = JSON.parse(e.data)); } catch { return; }
+        if (typeof info?.playerState === 'number') playing = info.playerState === 1;
+        if (typeof info?.currentTime === 'number') { time = info.currentTime; heard = performance.now(); }
+      };
+      // YouTube's player starts telling the time once it's asked.
+      const tick = setInterval(() => {
+        if (!heard) return video.contentWindow?.postMessage('{"event":"listening","id":1,"channel":"widget"}', from);
+        const now = time + (playing ? Math.min(1, (performance.now() - heard) / 1000) : 0);
+        const text = lines.find(([a, z]) => now >= a && now < z)?.[2] ?? '';
+        if (line.textContent !== text) line.textContent = text;
+      }, 100);
+      addEventListener('message', hear);
+      stop = () => { clearInterval(tick); removeEventListener('message', hear); line.textContent = ''; line.hidden = true; };
+    };
     document.querySelectorAll('.video').forEach((a) => a.addEventListener('click', (e) => {
       if (e.metaKey || e.ctrlKey || e.shiftKey || !player.showModal) return;
       e.preventDefault();
       const video = document.createElement('iframe');
-      video.src = `https://www.youtube-nocookie.com/embed/${new URL(a.href).searchParams.get('v')}?autoplay=1&rel=0&playsinline=1`;
+      video.src = `https://www.youtube-nocookie.com/embed/${new URL(a.href).searchParams.get('v')}?autoplay=1&rel=0&playsinline=1&enablejsapi=1`;
+      subtitle(video, new URL(a.href).searchParams.get('v'));
       video.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
       video.referrerPolicy = 'strict-origin-when-cross-origin';
       video.title = a.innerText.trim();
@@ -96,7 +125,7 @@
       player.classList.toggle('wide', a.classList.contains('tour'));
       player.showModal();
     }));
-    player.addEventListener('close', () => frame.replaceChildren());
+    player.addEventListener('close', () => { stop(); frame.replaceChildren(); });
     player.querySelector('button').addEventListener('click', () => player.close());
     player.addEventListener('click', (e) => { if (e.target === player) player.close(); });
   });

@@ -19,6 +19,7 @@ HOME = 'https://mazenxelgayar.github.io/'
 LANGS = {'en': ('English', 'en_US'), 'ar': ('العربية', 'ar_EG'), 'es': ('Español', 'es_ES'), 'fr': ('Français', 'fr_FR'),
          'de': ('Deutsch', 'de_DE'), 'it': ('Italiano', 'it_IT'), 'tr': ('Türkçe', 'tr_TR'), 'ru': ('Русский', 'ru_RU'),
          'hi': ('हिन्दी', 'hi_IN'), 'ja': ('日本語', 'ja_JP'), 'ko': ('한국어', 'ko_KR'), 'zh': ('中文', 'zh_CN')}
+MARKETING = ROOT.parent / 'myflix_plus/marketing/translations'
 # When each video went up and how long it is, as YouTube reports them.
 VIDEOS = {
     'KjsuxISuPws': ('2026-12-23T23:14:55-08:00', 'PT2M7S'), 'xwMn1ITMxCs': ('2026-12-23T23:13:54-08:00', 'PT2M26S'),
@@ -114,6 +115,17 @@ def translate(page, words):
     return re.sub(r' data-i18n="\w+"', '', page)
 
 
+def captions(lang, videos):
+    """The subtitles of the page's English videos, from the marketing folder of the app's repo when it's on this computer."""
+    words, times = MARKETING / f'{lang}.json', MARKETING / 'en.json'
+    if lang == 'ar' or not words.exists():
+        return
+    words, times = (json.loads(f.read_text('utf8')) for f in (words, times))
+    lines = {ids['en']: [[a, z, line] for (a, z, _), line in zip(times[cover]['cues'], words[cover]['cues'])] for cover, ids in videos}
+    (SITE / lang).mkdir(exist_ok=True)
+    (SITE / lang / 'captions.json').write_text(json.dumps(lines, ensure_ascii=False, separators=(',', ':')), 'utf8')
+
+
 def main():
     source = (SITE / 'index.html').read_text('utf8')
     english = {m[2]: m[3] for m in re.finditer(r'<(\w+)[^>]* data-i18n="(\w+)"[^>]*>(.*?)</\1>', source, re.S)}
@@ -148,6 +160,7 @@ def main():
             page = re.sub(r'(img/ads/\w+)-en\.webp', r'\1-ar.webp', page)
         page = re.sub(r' data-video-ar="[^"]+" data-video-en="[^"]+" data-cover="\w+"', '', page)
         assert 'data-i18n' not in page, lang
+        captions(lang, videos)
         (SITE / lang).mkdir(exist_ok=True)
         (SITE / lang / 'index.html').write_text(page, 'utf8')
 
