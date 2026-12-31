@@ -1,0 +1,45 @@
+# MyFlix
+
+> MyFlix is two free apps that turn the video files a person already owns into their own streaming-style library. MyFlix Plus is the player and the library; MyFlix Remote is the phone remote that controls it. No ads, no tracking and no account needed. MyFlix does not provide movies or shows: it plays videos already on the person's devices, and links they add themselves.
+
+MyFlix is designed, written and released by one developer, Mazen EL-Gayar (MazenX), from Egypt. It is not related to any streaming company.
+
+## Get it
+
+- MyFlix Plus for Windows: https://apps.microsoft.com/detail/9p61pw36ppqw
+- MyFlix Plus for Android phones, tablets and Android TV (Google Play, testers only for now; email myflixplus@gmail.com to join): https://play.google.com/apps/testing/com.mazenx.myflix_plus
+- MyFlix Remote for Android: https://play.google.com/store/apps/details?id=com.mazenx.myflix_remote
+- MyFlix Remote for Windows: https://apps.microsoft.com/detail/9njkq98tspd4
+- The macOS, Linux and iPhone versions are not in a store yet.
+- MyFlix Remote needs MyFlix Plus on another device.
+
+## What it does
+
+- Library: folders become shows with covers, seasons, episodes, collections and Continue watching. Stories, ratings and cast come from TMDB with the person's own free key.
+- Player: plays MKV, MP4, AVI and most other files; remembers subtitles, audio track and speed for each show; skips intros, recaps and credits; finds subtitles on OpenSubtitles with a free account.
+- TV: plays through Chromecast, or directly on most LG and Samsung TVs. On Android TV everything works with the TV's own remote.
+- Phone remote: pairs once with a QR code or a 6-digit code, browses the library, plays on the big screen or on the phone, or sends only the sound to headphones.
+- Together: a link brings up to four friends into the same video in sync, with emojis, short texts and voices. Up to 8 profiles, with a time limit and bedtime for kids.
+- Games: seven party games with more than 5,000 original questions, working offline, played from each person's phone. "What do we watch?" settles what to play.
+- Colors and pets: watching and supporting unlock colors for the whole app, each with its own opening scene, and more than 40 animated pets to feed, dress, teach tricks and marry off. The year ends with a story of what was watched.
+- Moving and saving: copies shows and progress between the person's own devices over Wi-Fi; backs up to a file or to their own Google Drive.
+- 29 languages, including right-to-left ones.
+
+## Privacy
+
+Videos and watch history stay on the person's own devices. Signing in with Google is optional, for supporting the apps or for Google Drive backup.
+
+## Questions
+
+- Does MyFlix come with movies or shows? No. It plays videos the person already has, and links they add.
+- Is it free? Yes. A tip or a Front Row membership is optional and unlocks badges and colors.
+- Do both devices need the same Wi-Fi? Not always. With "Reach from anywhere" on in MyFlix Plus, and the phone connected once at home, it also works from another network.
+
+## Pages
+
+- [MyFlix](https://mazenxelgayar.github.io/myflix/), also in Arabic, Spanish, French, German, Italian, Turkish, Russian, Hindi, Japanese, Korean and Chinese (add ar/, es/, fr/, de/, it/, tr/, ru/, hi/, ja/, ko/ or zh/ to the address)
+- [Privacy Policy](https://mazenxelgayar.github.io/myflix/privacy.html)
+- [Terms of Use](https://mazenxelgayar.github.io/myflix/terms.html)
+- [YouTube](https://www.youtube.com/@MyFlixPlus) · [Instagram](https://www.instagram.com/mazenx.myflix/) · [Facebook](https://www.facebook.com/profile.php?id=61597487113799)
+- [The developer](https://mazenxelgayar.github.io/)
+- Contact: myflixplus@gmail.com

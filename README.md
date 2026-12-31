@@ -26,6 +26,7 @@ Then visit `http://localhost:8000`.
 
 - `index.html`, `styles.css`, `script.js` — site source
 - `assets/` — local project artwork, favicon, and social preview
+- `myflix/` — the MyFlix site. Edit the English in `myflix/index.html` and the other languages in `tools/myflix-i18n/`, then run `python3 tools/build-myflix-site.py` to rebuild the language pages and its sitemap
 - `.github/workflows/pages.yml` — GitHub Pages deployment
 - `robots.txt`, `sitemap.xml`, `llms.txt` — crawler and search discovery files
 

@@ -78,3 +78,4 @@ App localization experience includes Arabic, English, French, Spanish, German, a
 ## Portfolio pages
 
 - [Home — projects, experience, skills, education, contact](https://mazenxelgayar.github.io/)
+- [MyFlix — features, downloads, videos](https://mazenxelgayar.github.io/myflix/) · [MyFlix facts for AI](https://mazenxelgayar.github.io/myflix/llms.txt)
