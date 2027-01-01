@@ -15,11 +15,10 @@ import 'data.dart';
 class PortfolioLoader {
   PortfolioLoader({
     required this.config,
-    http.Client? client,
-    AssetBundle? bundle,
+    this._client,
+    this._bundle,
     this.timeout = const Duration(seconds: 10),
-  }) : _client = client,
-       _bundle = bundle;
+  });
 
   /// The bundled copy, inside this package.
   static const bundledAsset = 'packages/mazenx_portfolio/assets/portfolio.json';

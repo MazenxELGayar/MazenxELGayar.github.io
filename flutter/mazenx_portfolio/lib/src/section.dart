@@ -47,8 +47,10 @@ enum PortfolioSectionId {
 }
 
 /// Builds the content of an app's own section, under its title.
-typedef PortfolioSectionBuilder =
-    Widget Function(BuildContext context, PortfolioTheme theme);
+typedef PortfolioSectionBuilder = Widget Function(
+  BuildContext context,
+  PortfolioTheme theme,
+);
 
 /// One section of the page: one of the portfolio's own, or the app's.
 ///
@@ -150,8 +152,9 @@ const List<PortfolioSection> defaultPortfolioSections = [
 
 /// A change to the default order, kept until the page knows that order (the
 /// site's portfolio.json may carry its own).
-typedef PortfolioSectionEdit =
-    List<PortfolioSection> Function(List<PortfolioSection> sections);
+typedef PortfolioSectionEdit = List<PortfolioSection> Function(
+  List<PortfolioSection> sections,
+);
 
 /// The helpers' edits, as plain functions over a list.
 abstract final class PortfolioSectionEdits {

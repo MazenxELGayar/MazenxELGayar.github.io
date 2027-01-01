@@ -917,9 +917,8 @@ class _Header extends StatelessWidget {
                       Icons.arrow_back_rounded,
                       size: context.s(24),
                       color: theme.text,
-                      semanticLabel: MaterialLocalizations.of(
-                        context,
-                      ).backButtonTooltip,
+                      semanticLabel: MaterialLocalizations.of(context)
+                          .backButtonTooltip,
                     ),
                   ),
                 ),

@@ -5,14 +5,15 @@ publish_to: none
 repository: https://github.com/MazenxELGayar/MazenxELGayar.github.io/tree/main/flutter/mazenx_portfolio
 
 environment:
-  sdk: '>=3.10.0 <4.0.0'
-  flutter: '>=3.38.0'
+  sdk: '>=3.13.0 <4.0.0'
+  flutter: '>=3.47.0'
 
 dependencies:
   flutter:
     sdk: flutter
   # Fetches the live portfolio.json (works on every platform, including the web).
   http: ^1.6.0
+  material_ui: ^1.14.0
   url_launcher: ^6.3.3
 
 dev_dependencies:

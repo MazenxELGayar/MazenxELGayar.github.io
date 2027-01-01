@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Uses `material_ui` instead of Flutter's deprecated `material.dart`. Needs Flutter 3.47 or newer.
 - The hero on a phone is tidy: the main buttons full width, the email and phone in one card, and
   the links two by two.
 - A project's label sits above its picture instead of over it, so logos show whole.

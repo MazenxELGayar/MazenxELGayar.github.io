@@ -1,32 +1,39 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'data.dart';
 
 /// Builds a button in the app's own style. It must be focusable and react to
 /// Enter / OK (the app's buttons usually are).
-typedef PortfolioButtonBuilder =
-    Widget Function(BuildContext context, PortfolioButtonSpec button);
+typedef PortfolioButtonBuilder = Widget Function(
+  BuildContext context,
+  PortfolioButtonSpec button,
+);
 
 /// Builds a small label pill ("Flutter", "PART-TIME").
-typedef PortfolioChipBuilder =
-    Widget Function(BuildContext context, String label);
+typedef PortfolioChipBuilder = Widget Function(
+  BuildContext context,
+  String label,
+);
 
 /// Builds a picture, e.g. with the app's cached image widget.
-typedef PortfolioImageBuilder =
-    Widget Function(BuildContext context, PortfolioImageSpec image);
+typedef PortfolioImageBuilder = Widget Function(
+  BuildContext context,
+  PortfolioImageSpec image,
+);
 
 /// Builds a section's heading.
-typedef PortfolioSectionTitleBuilder =
-    Widget Function(BuildContext context, PortfolioSectionTitleSpec title);
+typedef PortfolioSectionTitleBuilder = Widget Function(
+  BuildContext context,
+  PortfolioSectionTitleSpec title,
+);
 
 /// Builds a project or game card. [defaultCard] is the package's own card,
 /// to wrap or to ignore.
-typedef PortfolioProjectCardBuilder =
-    Widget Function(
-      BuildContext context,
-      PortfolioProject project,
-      Widget defaultCard,
-    );
+typedef PortfolioProjectCardBuilder = Widget Function(
+  BuildContext context,
+  PortfolioProject project,
+  Widget defaultCard,
+);
 
 /// What a [PortfolioButtonBuilder] draws.
 @immutable
